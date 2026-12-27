@@ -117,7 +117,7 @@
 .case-scene-title{font-weight:600;margin-inline-end:.16em}
 .case-scene-description{font-weight:300}
 .case-scene-more{display:block;width:fit-content;margin-top:12px;font:400 14px/1.4 Switzer,sans-serif;letter-spacing:0;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.case-scene-link:is(:hover,:focus-visible) .case-scene-more{color:var(--ink)}
+.case-scene-link:is(:hover,:focus-visible) .case-scene-more{color:var(--accent)}
 .case-scene-link:focus-visible{outline:1px solid var(--interaction);outline-offset:8px}
 .case-deck-outro{background:var(--canvas)}
 @media(max-width:760px){
