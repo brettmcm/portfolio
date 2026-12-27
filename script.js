@@ -82,7 +82,7 @@ if(journey){
  const mobileHero=matchMedia('(max-width: 760px)');
  const slides=[...document.querySelector('#hero-slides').content.querySelectorAll('figure')];
  const images=new Map([[0,background.querySelector('img')]]);
- let travel=0,frame=0;
+ let travel=0,frame=0,inView=true,lastProgress=null,lastReduced=null,lastSlide=0,lastMobile=mobileHero.matches;
  const clamp=value=>Math.max(0,Math.min(1,value));
  function loadImage(index){
   if(index<0||index>=slides.length)return null;
@@ -95,26 +95,39 @@ if(journey){
  }
  function updateHero(){
   frame=0;
-  const progress=reduced.matches?0:clamp(-journey.getBoundingClientRect().top/travel);
-  const index=mobileHero.matches&&progress>0
+  if(!inView)return;
+  const bounds=journey.getBoundingClientRect();
+  if(bounds.bottom<=0||bounds.top>=innerHeight)return;
+  const progress=reduced.matches?0:clamp(-bounds.top/Math.max(1,travel));
+  const mobile=mobileHero.matches;
+  const index=mobile&&progress>0
    ?Math.min(slides.length-1,1+Math.floor(progress*(slides.length-1)))
    :Math.min(slides.length-1,Math.floor(progress*slides.length));
   const next=Math.min(slides.length-1,index+1);
-  // Keep the previous loaded image visible while a new image is arriving.
   const currentImage=loadImage(index);
   loadImage(next);
   loadImage(next+1);
-  if(currentImage.complete&&currentImage.naturalWidth){
-   images.forEach((image,i)=>{image.style.visibility=i===index||(mobileHero.matches&&i===0)?'visible':'hidden';});
+  // Only change the visible image when a different slide is ready.
+  if(currentImage.complete&&currentImage.naturalWidth&&(lastSlide!==index||lastMobile!==mobile)){
+   images.forEach((image,i)=>{image.style.visibility=i===index||(mobile&&i===0)?'visible':'hidden';});
+   lastSlide=index;lastMobile=mobile;
+   hero.dataset.slide=String(index);
   }
-  drawWords(progress);
-  hero.dataset.progress=progress.toFixed(4);
-  hero.dataset.slide=String(index);
+  if(progress!==lastProgress||reduced.matches!==lastReduced){
+   drawWords(progress);
+   hero.dataset.progress=progress.toFixed(4);
+   lastProgress=progress;lastReduced=reduced.matches;
+  }
  }
- function schedule(){if(!frame)frame=requestAnimationFrame(updateHero);}
+ function schedule(){if(inView&&!frame)frame=requestAnimationFrame(updateHero);}
  function measure(){
-  travel=(slides.length-1)*Math.max(120,innerHeight*.22);
-  journey.style.setProperty('--hero-travel',`${travel}px`);
+  // The actual hero uses the stable large viewport height. Mobile browser
+  // chrome changes innerHeight without changing this layout measurement.
+  const nextTravel=(slides.length-1)*Math.max(120,hero.clientHeight*.22);
+  if(nextTravel!==travel){
+   travel=nextTravel;
+   journey.style.setProperty('--hero-travel',`${travel}px`);
+  }
   schedule();
  }
  journey.classList.add('is-enhanced');
@@ -122,6 +135,14 @@ if(journey){
  addEventListener('resize',measure);
  reduced.addEventListener('change',measure);
  new ResizeObserver(measure).observe(hero);
+ // Once the complete hero journey is offscreen, don't schedule its render
+ // loop or keep the decorative grain animation running.
+ new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  journey.classList.toggle('is-offscreen',!inView);
+  if(!inView&&frame){cancelAnimationFrame(frame);frame=0;}
+  if(inView)schedule();
+ }).observe(journey);
  document.fonts.ready.then(measure);
  measure();
 }
@@ -151,18 +172,30 @@ if(cardVideos.length){
 
 // The gallery scrolls in normal document flow. Only visible project media
 // plays; the surrounding content does not transform or overlap.
-const projectMedia=[...document.querySelectorAll('.case-gallery-media')];
+const projectMedia=[...document.querySelectorAll('.case-gallery-media')].filter(media=>media.querySelector('[data-scene-video],[data-scene-motion]'));
 if(projectMedia.length){
- const visible=new Set();
+ const visible=new Set(),prepared=new Set(),preloadedAnimations=new Map();
+ function prepareProjectMedia(media){
+  if(prepared.has(media)||reduced.matches||document.hidden)return;
+  const video=media.querySelector('[data-scene-video]'),animation=media.querySelector('[data-scene-motion]');
+  if(video){
+   video.preload='auto';
+   if(!video.hasAttribute('src'))video.src=video.dataset.sceneVideo;
+  }
+  if(animation){
+   const image=new Image();image.src=animation.dataset.sceneMotion;
+   preloadedAnimations.set(media,image);
+  }
+  prepared.add(media);
+ }
  function syncProjectMedia(){
   projectMedia.forEach(media=>{
    const active=visible.has(media)&&!reduced.matches&&!document.hidden;
    const video=media.querySelector('[data-scene-video]'),animation=media.querySelector('[data-scene-motion]');
+   if(active)prepareProjectMedia(media);
    if(video){
-    if(active){
-     if(!video.hasAttribute('src'))video.src=video.dataset.sceneVideo;
-     video.muted=true;if(video.paused)video.play().catch(()=>{});
-    }else video.pause();
+    if(active){video.muted=true;if(video.paused)video.play().catch(()=>{});}
+    else if(!video.paused)video.pause();
    }
    if(animation){
     const image=active?'url("'+animation.dataset.sceneMotion+'")':'';
@@ -170,11 +203,18 @@ if(projectMedia.length){
    }
   });
  }
+ // Warm the next motion asset shortly before it reaches the viewport,
+ // but keep playback strictly tied to visibility. Posters retain their size.
+ const nearObserver=new IntersectionObserver(entries=>{
+  entries.forEach(({target,isIntersecting})=>{
+   if(isIntersecting){prepareProjectMedia(target);if(prepared.has(target))nearObserver.unobserve(target);}
+  });
+ },{rootMargin:'250px 0px',threshold:0});
  const observer=new IntersectionObserver(entries=>{
    entries.forEach(({target,isIntersecting})=>isIntersecting?visible.add(target):visible.delete(target));
    syncProjectMedia();
  },{threshold:0});
- projectMedia.forEach(media=>observer.observe(media));
+ projectMedia.forEach(media=>{nearObserver.observe(media);observer.observe(media);});
  reduced.addEventListener('change',syncProjectMedia);
  document.addEventListener('visibilitychange',syncProjectMedia);
 }
