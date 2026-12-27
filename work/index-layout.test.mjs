@@ -53,15 +53,18 @@ test('index-only hero retains the original static brand artwork',async()=>{
   assert.ok(cards.filter(c=>c.title==='Illustration & apparel').every(c=>c.categories.includes('graphic')));
  });
 
-test('index-only page preserves the Work Index and hides the other sections',async()=>{
+test('minimal portfolio presents case studies, testimonials, index, and contact; About content is modal-only',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- assert.ok(html.indexOf('id="top"')<html.indexOf('id="work-index"'));
- assert.doesNotMatch(html,/id="case-studies"|id="about"|id="testimonials"|id="practice"|id="experience"|id="speaking"|id="contact"/);
+ const order=['id="top"','id="case-studies"','id="testimonials"','id="work-index"','id="contact"','<footer>','</main>','id="about-modal"','id="about"','id="practice"','id="experience"','id="speaking"'];
+ for(let i=1;i<order.length;i++)assert.ok(html.indexOf(order[i-1])>=0&&html.indexOf(order[i-1])<html.indexOf(order[i]),order[i]);
+ assert.equal((html.match(/data-case="/g)||[]).length,4);
+ assert.match(html,/<dialog id="about-modal" aria-labelledby="about-modal-heading">/);
+ assert.match(html,/<details class="about-full-experience">/);
  assert.match(html,/<a class="index-contact" href="mailto:hello@brettmcm.com">Contact<\/a>/);
  assert.doesNotMatch(html,/class="index-skip"|class="index-video-pause"/);
  assert.match(html,/id="index-end"/);
  assert.doesNotMatch(html,/class="index-home-mark"/);
- assert.match(html,/<a class="about-nav-link" href="\/about\/">About<\/a>/);
+ assert.match(html,/<a class="about-nav-link" href="\/about\/" data-open-about aria-haspopup="dialog" aria-controls="about-modal">About<\/a>/);
  assert.doesNotMatch(html,/class="pdf-button signal-button"/);
  assert.equal((html.match(/class="index-item"/g)||[]).length,98);
  assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);

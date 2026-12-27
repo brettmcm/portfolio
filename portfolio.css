@@ -98,7 +98,8 @@
 .case-scene-link{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) var(--gallery-gap);align-items:start;text-decoration:none;color:var(--ink)}
 .case-gallery-media{display:block;position:relative;overflow:hidden;border-radius:3px;background:var(--surface);min-width:0}
 .case-gallery-media img,.case-gallery-media video{display:block;width:100%;height:auto;object-fit:cover}
-.case-gallery-media video{aspect-ratio:16/9}
+.case-gallery-video{width:100%;aspect-ratio:16/9}
+.case-gallery-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .case-gallery-animated{aspect-ratio:2000/1157}
 .case-gallery-animated img,.case-gallery-animated [data-scene-motion]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-position:center;background-size:cover;background-repeat:no-repeat}
 .case-layout-wide .case-gallery-primary{grid-column:1/-1}
@@ -107,7 +108,8 @@
 .case-layout-portrait .case-gallery-secondary{grid-column:1/6;grid-row:1/3;align-self:center}
 .case-layout-portrait .case-gallery-primary{grid-column:6/-1;grid-row:1}
 .case-layout-portrait .case-scene-content{grid-column:6/-1;grid-row:2}
-.case-layout-portrait .case-gallery-secondary video{aspect-ratio:1/1;object-fit:cover;object-position:center}
+.case-layout-portrait .case-gallery-secondary.case-gallery-video{aspect-ratio:1/1}
+.case-layout-portrait .case-gallery-secondary video{object-fit:cover;object-position:center}
 .case-layout-offset .case-gallery-primary{grid-column:1/9;grid-row:1}
 .case-layout-offset .case-gallery-secondary{grid-column:9/-1;grid-row:1/3;align-self:center}
 .case-layout-offset .case-scene-content{grid-column:1/8;grid-row:2}
@@ -145,3 +147,25 @@
 @media(prefers-color-scheme:light){.index-only-page .index-only-hero .hero-type-art{filter:brightness(0)}}
 @media(max-width:760px){.index-only-page .index-only-hero .hero-type-art{width:min(82vw,480px)}.index-only-page #work-index{padding-bottom:20px}}
 @media(max-height:400px){.index-only-page .index-only-hero .hero-type-art{width:min(48vw,440px);top:58%}}
+
+/* Selected work and testimonials lead into the uncaptioned index. */
+.index-only-page .case-scenes{padding-bottom:clamp(52px,8vw,112px)}
+.index-only-page #testimonials{padding-top:0;padding-bottom:clamp(96px,13vw,180px)}
+.index-only-page #contact{padding-top:clamp(80px,13vw,160px)}
+/* A single, independently scrolling About panel; keep the home scroll intact. */
+html.about-modal-open{overflow-y:hidden}
+#about-modal{position:fixed;inset:0;margin:auto;width:min(1040px,calc(100% - 32px));height:calc(100% - 32px);max-height:calc(100svh - 32px);max-width:none;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--canvas);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--scrollbar) transparent}
+#about-modal::backdrop{background:rgb(0 0 0 / .55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#about-modal[open]{animation:about-modal-in 240ms cubic-bezier(.2,.74,.2,1) both}
+@keyframes about-modal-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.about-modal-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(20px,4vw,44px);background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--muted);font:500 13px Switzer,sans-serif}
+.about-modal-bar .pdf-button{font-family:Switzer,sans-serif;font-size:13px;min-height:36px}
+.about-modal-content>.section{max-width:900px;padding-block:56px 64px}
+.about-modal-content>.section:first-child{padding-top:24px}
+.about-modal-content>.section:last-child{padding-bottom:80px}
+.about-full-experience{margin-top:32px}
+.about-full-experience summary{width:fit-content;cursor:pointer;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.about-experience-detail{margin-top:26px}.about-experience-detail .experience-list{padding-bottom:0}
+@media(max-width:760px){#about-modal{width:calc(100% - 16px);height:calc(100% - 16px);max-height:calc(100svh - 16px);border-radius:4px}.about-modal-content>.section{padding-block:36px 40px}.about-modal-content>.section:first-child{padding-top:12px}.about-modal-content>.section:last-child{padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){#about-modal[open]{animation:none}}
+@media print{#about-modal{display:none!important}}

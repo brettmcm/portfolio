@@ -190,20 +190,58 @@ if(cardVideos.length){
 }
 
 
+// Native modal with keyboard focus, backdrop dismissal, and independent scroll.
+const aboutModal=document.querySelector('#about-modal');
+if(aboutModal){
+ const opener=document.querySelector('[data-open-about]');
+ const close=document.querySelector('#close-about');
+ opener.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof aboutModal.showModal!=='function')return;
+  event.preventDefault();
+  if(aboutModal.open)return;
+  aboutModal.showModal();
+  document.documentElement.classList.add('about-modal-open');
+  aboutModal.scrollTop=0;
+  close.focus({preventScroll:true});
+ });
+ close.addEventListener('click',()=>aboutModal.close());
+ aboutModal.addEventListener('close',()=>{
+  document.documentElement.classList.remove('about-modal-open');
+  opener.focus({preventScroll:true});
+ });
+ aboutModal.addEventListener('click',event=>{
+  if(event.target!==aboutModal)return;
+  const rect=aboutModal.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)aboutModal.close();
+ });
+}
+
 // The gallery scrolls in normal document flow. Only visible project media
 // plays; the surrounding content does not transform or overlap.
-const projectMedia=[...document.querySelectorAll('.case-gallery-media')];
+const projectMedia=[...document.querySelectorAll('.case-gallery-media')].filter(media=>media.querySelector('[data-scene-video],[data-scene-motion]'));
 if(projectMedia.length){
- const visible=new Set();
+ const visible=new Set(),prepared=new Set(),preloadedAnimations=new Map();
+ function prepareProjectMedia(media){
+  if(prepared.has(media)||reduced.matches||document.hidden)return;
+  const video=media.querySelector('[data-scene-video]'),animation=media.querySelector('[data-scene-motion]');
+  if(video){
+   video.preload='auto';
+   if(!video.hasAttribute('src'))video.src=video.dataset.sceneVideo;
+  }
+  if(animation){
+   const image=new Image();image.src=animation.dataset.sceneMotion;
+   preloadedAnimations.set(media,image);
+  }
+  prepared.add(media);
+ }
  function syncProjectMedia(){
   projectMedia.forEach(media=>{
    const active=visible.has(media)&&!reduced.matches&&!document.hidden;
    const video=media.querySelector('[data-scene-video]'),animation=media.querySelector('[data-scene-motion]');
+   if(active)prepareProjectMedia(media);
    if(video){
-    if(active){
-     if(!video.hasAttribute('src'))video.src=video.dataset.sceneVideo;
-     video.muted=true;if(video.paused)video.play().catch(()=>{});
-    }else video.pause();
+    if(active){video.muted=true;if(video.paused)video.play().catch(()=>{});}
+    else if(!video.paused)video.pause();
    }
    if(animation){
     const image=active?'url("'+animation.dataset.sceneMotion+'")':'';
@@ -211,11 +249,18 @@ if(projectMedia.length){
    }
   });
  }
+ // Warm the next motion asset shortly before it reaches the viewport,
+ // but keep playback strictly tied to visibility. Posters retain their size.
+ const nearObserver=new IntersectionObserver(entries=>{
+  entries.forEach(({target,isIntersecting})=>{
+   if(isIntersecting){prepareProjectMedia(target);if(prepared.has(target))nearObserver.unobserve(target);}
+  });
+ },{rootMargin:'250px 0px',threshold:0});
  const observer=new IntersectionObserver(entries=>{
    entries.forEach(({target,isIntersecting})=>isIntersecting?visible.add(target):visible.delete(target));
    syncProjectMedia();
  },{threshold:0});
- projectMedia.forEach(media=>observer.observe(media));
+ projectMedia.forEach(media=>{nearObserver.observe(media);observer.observe(media);});
  reduced.addEventListener('change',syncProjectMedia);
  document.addEventListener('visibilitychange',syncProjectMedia);
 }
