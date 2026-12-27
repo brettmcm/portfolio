@@ -330,16 +330,22 @@ html:has(.home-page) { overflow-anchor:none; }
 
 .hero-discipline { position:absolute; z-index:4; left:clamp(20px,3vw,44px); bottom:28px; margin:0; color:#fff; font:11px/1.4 "Departure Mono",monospace; }
 
-/* Shared navigation: a short underline sits slightly below the label. */
+/* Shared navigation: current and hovered labels use the accent, without an underline. */
 :is(.about-nav-link,.work-nav-link){--nav-link-pad:8px;position:relative;display:inline-flex;align-items:center;min-height:36px;padding-inline:var(--nav-link-pad);color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;white-space:nowrap}
-:is(.about-nav-link,.work-nav-link)::after{content:"";position:absolute;inset-inline:calc(var(--nav-link-pad) + 3px);bottom:4px;height:1px;background:var(--accent);opacity:0;transition:opacity 160ms ease;pointer-events:none}
-:is(.about-nav-link,.work-nav-link):hover::after{opacity:.55}
-:is(.about-nav-link,.work-nav-link)[aria-current="page"]::after{opacity:1}
+:is(.about-nav-link,.work-nav-link):is([aria-current="page"],[aria-current="location"],:hover){color:var(--accent)}
 :is(.about-nav-link,.work-nav-link):focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
 .about-nav-link + :is(.contact-button,.pdf-button){margin-inline-start:10px}
 @media(width<=760px){.hero>nav:has(.work-nav-link){gap:12px}.hero>nav:has(.work-nav-link) .proposal-actions{gap:6px}:is(.about-nav-link,.work-nav-link){--nav-link-pad:5px}.about-nav-link + :is(.contact-button,.pdf-button){margin-inline-start:5px}}
-@media(prefers-reduced-motion:reduce){:is(.about-nav-link,.work-nav-link)::after{transition:none}}
 
 /* Accent is reserved for text-link interactions and the current navigation marker. */
 a:not(.contact-button,.pdf-button,.case-scene-link,.work-tile):hover{color:var(--accent)}
-:is(.about-nav-link,.work-nav-link,.wordmark,.talk-link,.case-top,.index-contact,.index-text-link):is(:hover,:focus-visible){color:var(--accent)}
+:is(.wordmark,.talk-link,.case-top,.index-contact,.index-text-link):hover{color:var(--accent)}
+.talk-link:hover .talk-link-arrow{color:inherit}
+
+/* Text CTAs: neutral at rest; the arrow follows the label color on hover. */
+:is(.case-scene-more,.index-text-link,.index-contact)::after {
+ content:""; display:inline-block; flex:none; width:12px; height:12px;
+ background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6 6.5 9.5' fill='none' stroke='black' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+ vertical-align:-1px; margin-inline-start:5px;
+}

@@ -34,7 +34,7 @@
 .case-media--mosaic{grid-template-columns:1fr .25fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1092/813}
 .case-media--mosaic img{width:100%;height:100%;object-fit:cover}
 .case-media figcaption{padding:10px;color:var(--tertiary);font:11px/1.5 "Departure Mono",monospace}
-.case-top{font-size:11px;text-decoration:none}.case-top:hover{text-decoration:underline}
+.case-top{font-size:11px;text-decoration:none}.case-top:hover{color:var(--accent);text-decoration:none}
 .case-study .contact{padding-top:64px}
 @media(width<=760px){.case-block{padding-top:64px;padding-bottom:64px}.case-block--media{padding-top:12px;padding-bottom:12px}.case-block--split,.case-block--split.case-block--about{display:flex;gap:36px}.case-block--nested{padding:0}.case-block--text>h2{margin-bottom:20px}}
 @media(width<=480px){.case-media--pair{grid-template-columns:1fr}.case-media{gap:4px}}
