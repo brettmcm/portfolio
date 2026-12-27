@@ -165,3 +165,8 @@
 
 .portfolio-about-page .section:not(.contact) .section-heading{margin-bottom:56px}
 @media(max-width:760px){.portfolio-about-page .section:not(.contact) .section-heading{margin-bottom:44px}}
+
+.portfolio-about-page .experience-heading.case-scene-content{display:flex;align-items:flex-start;justify-content:space-between;max-width:none;gap:24px}
+.portfolio-about-page .experience-heading.case-scene-content>div{max-width:30ch}
+.portfolio-about-page .experience-heading #full-experience{flex-shrink:0}
+@media(max-width:760px){.portfolio-about-page .experience-heading.case-scene-content{gap:12px;flex-wrap:wrap}}
