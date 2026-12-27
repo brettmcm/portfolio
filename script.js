@@ -35,7 +35,7 @@ if(autoArt){
   });
   return {strokes,total};
  });
- const timePerWord=1350,gap=120,delay=160,duration=delay+2*timePerWord+gap;
+ const timePerWord=900,gap=80,delay=120,duration=delay+2*timePerWord+gap;
  let frame=0,start;
  function draw(elapsed){
   words.forEach(({strokes,total},i)=>{
