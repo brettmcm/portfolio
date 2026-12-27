@@ -22,19 +22,13 @@ function updatePinned(){
 function schedulePin(){if(!pinFrame)pinFrame=requestAnimationFrame(updatePinned);}
 window.addEventListener('scroll',schedulePin,{passive:true});
 window.addEventListener('resize',schedulePin);
-const filters=controls.querySelector('.index-filters');
 const contact=controls.querySelector('.index-contact');
-function measureFilterAlignment(){
- const style=getComputedStyle(controls);
- const available=controls.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
- const gap=parseFloat(getComputedStyle(filters).columnGap)||0;
- const content=buttons.reduce((width,button)=>width+button.getBoundingClientRect().width,0)+gap*Math.max(0,buttons.length-1);
- controls.style.setProperty('--index-indent',`${Math.max(0,(available-content)/2)}px`);
+function measureContact(){
  if(contact)controls.style.setProperty('--index-contact-space',`${Math.ceil(contact.getBoundingClientRect().width)+12}px`);
 }
-measureFilterAlignment();
-window.addEventListener('resize',measureFilterAlignment);
-document.fonts.ready.then(measureFilterAlignment);
+measureContact();
+window.addEventListener('resize',measureContact);
+document.fonts.ready.then(measureContact);
 schedulePin();
 const keys=new Set(buttons.map(b=>b.dataset.filter));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

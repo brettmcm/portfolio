@@ -60,6 +60,7 @@ test('minimal portfolio presents case studies, testimonials, index, and contact;
  assert.equal((html.match(/data-case="/g)||[]).length,4);
  assert.match(html,/<dialog id="about-modal" aria-labelledby="about-modal-heading">/);
  assert.match(html,/<details class="about-full-experience">/);
+ assert.match(html,/<div class="section-heading index-intro"><h2 id="work-index-title">Work Index<\/h2><p>A broader selection of work across disciplines\.<\/p><\/div>/);
  assert.match(html,/<a class="index-contact" href="mailto:hello@brettmcm.com">Contact<\/a>/);
  assert.doesNotMatch(html,/class="index-skip"|class="index-video-pause"/);
  assert.match(html,/id="index-end"/);
