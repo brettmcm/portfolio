@@ -350,3 +350,21 @@ a:not(.contact-button,.pdf-button,.case-scene-link,.work-tile):hover{color:var(-
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6 6.5 9.5' fill='none' stroke='black' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
  vertical-align:-1px; margin-inline-start:5px;
 }
+
+/* Single header navigation layout across Work, About, and project pages. */
+.hero > nav.site-nav {
+ position:relative; z-index:4; width:100%; margin:0;
+ padding:28px clamp(20px,3vw,44px);
+ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:nowrap;
+}
+.hero > nav.site-nav > .wordmark {font-size:15px}
+.hero > nav.site-nav .proposal-actions {gap:8px;flex-shrink:0}
+.hero > nav.site-nav .contact-button {min-height:36px;padding-inline:14px;font-size:13px}
+@media(width<=760px){
+ .hero > nav.site-nav {padding-top:20px;gap:12px}
+ .hero > nav.site-nav > .wordmark {font-size:14px}
+ .hero > nav.site-nav .proposal-actions {gap:6px}
+ .hero > nav.site-nav .contact-button {min-height:34px;padding-inline:11px;font-size:12px}
+}
+@media(width<=380px){.hero > nav.site-nav{flex-wrap:wrap}}
+@media(height<=600px) and (width>760px){.hero > nav.site-nav{padding-block:16px}}
