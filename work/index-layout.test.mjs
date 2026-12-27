@@ -57,7 +57,8 @@ test('index-only page preserves the Work Index and hides the other sections',asy
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  assert.ok(html.indexOf('id="top"')<html.indexOf('id="work-index"'));
  assert.doesNotMatch(html,/id="case-studies"|id="about"|id="testimonials"|id="practice"|id="experience"|id="speaking"|id="contact"/);
- assert.match(html,/<a class="index-skip" href="#index-end" aria-label="Skip to end of Work Index"/);
+ assert.match(html,/<a class="index-contact" href="mailto:hello@brettmcm.com">Contact<\/a>/);
+ assert.doesNotMatch(html,/class="index-skip"|class="index-video-pause"/);
  assert.match(html,/id="index-end"/);
  assert.equal((html.match(/class="index-item"/g)||[]).length,98);
  assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);

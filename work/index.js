@@ -1,4 +1,4 @@
-import { masonryLayout,columnScrollProgress,skipScrollEase,skipScrollDuration } from './index-layout.mjs?v=column-scroll-5';
+import { masonryLayout,columnScrollProgress } from './index-layout.mjs?v=column-scroll-5';
 
 const grid=document.querySelector('.index-grid');
 const buttons=[...document.querySelectorAll('[data-filter]')];
@@ -22,6 +22,19 @@ function updatePinned(){
 function schedulePin(){if(!pinFrame)pinFrame=requestAnimationFrame(updatePinned);}
 window.addEventListener('scroll',schedulePin,{passive:true});
 window.addEventListener('resize',schedulePin);
+const filters=controls.querySelector('.index-filters');
+const contact=controls.querySelector('.index-contact');
+function measureFilterAlignment(){
+ const style=getComputedStyle(controls);
+ const available=controls.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+ const gap=parseFloat(getComputedStyle(filters).columnGap)||0;
+ const content=buttons.reduce((width,button)=>width+button.getBoundingClientRect().width,0)+gap*Math.max(0,buttons.length-1);
+ controls.style.setProperty('--index-indent',`${Math.max(0,(available-content)/2)}px`);
+ if(contact)controls.style.setProperty('--index-contact-space',`${Math.ceil(contact.getBoundingClientRect().width)+12}px`);
+}
+measureFilterAlignment();
+window.addEventListener('resize',measureFilterAlignment);
+document.fonts.ready.then(measureFilterAlignment);
 schedulePin();
 const keys=new Set(buttons.map(b=>b.dataset.filter));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -235,61 +248,18 @@ document.addEventListener('keydown',e=>{
 });
 
 // Only load/play the existing silent videos when their tiles are in view.
-const videoTiles=[...grid.querySelectorAll('video[data-video-src]')].map(video=>({video,item:video.closest('.index-item'),toggle:video.closest('.index-item').querySelector('.index-video-pause'),inView:false,userPaused:false}));
+const videoTiles=[...grid.querySelectorAll('video[data-video-src]')].map(video=>({video,item:video.closest('.index-item'),inView:false}));
 function syncVideos(){
  for(const v of videoTiles){
   const eligible=v.inView&&active.has(v.item)&&!document.hidden&&!reduce.matches;
-  v.toggle.hidden=!eligible;
-  if(eligible&&!v.userPaused){if(!v.video.src)v.video.src=v.video.dataset.videoSrc;v.video.play().catch(()=>{});}
+  if(eligible){if(!v.video.src)v.video.src=v.video.dataset.videoSrc;v.video.play().catch(()=>{});}
   else v.video.pause();
  }
 }
-for(const v of videoTiles){v.toggle.addEventListener('click',()=>{
- v.userPaused=!v.userPaused;v.toggle.setAttribute('aria-pressed',String(v.userPaused));v.toggle.setAttribute('aria-label',v.userPaused?'Resume video':'Pause video');v.toggle.textContent=v.userPaused?'▶':'❚❚';syncVideos();
-});}
 const videoObserver=new IntersectionObserver(entries=>{for(const entry of entries){const v=videoTiles.find(v=>v.video===entry.target);if(v)v.inView=entry.isIntersecting;}syncVideos();},{threshold:.15});
 videoTiles.forEach(v=>videoObserver.observe(v.video));
 buttons.forEach(btn=>btn.addEventListener('click',syncVideos));
 reduce.addEventListener('change',syncVideos);document.addEventListener('visibilitychange',syncVideos);
-
-// Only the skip arrow uses this distance-aware glide. Ordinary scrolling
-// and the existing gallery transitions remain untouched.
-const skip=document.querySelector('.index-skip');
-let skipFrame=0;
-function cancelSkip(){
-  if(skipFrame)cancelAnimationFrame(skipFrame);
-  skipFrame=0;
-}
-for(const event of ['wheel','touchstart','pointerdown','keydown','resize','popstate']){
-  window.addEventListener(event,cancelSkip,{passive:true});
-}
-reduce.addEventListener('change',cancelSkip);
-skip?.addEventListener('click',event=>{
-  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduce.matches)return;
-  const target=document.querySelector(skip.getAttribute('href'));
-  if(!target)return;
-  event.preventDefault();
-  cancelSkip();
-  const start=window.scrollY;
-  const end=Math.min(start+target.getBoundingClientRect().top,document.documentElement.scrollHeight-window.innerHeight);
-  const duration=skipScrollDuration(end-start);
-  const keyboard=event.detail===0;
-  let started;
-  function glide(now){
-    if(started===undefined)started=now;
-    const t=Math.min(1,(now-started)/duration);
-    window.scrollTo({top:start+(end-start)*skipScrollEase(t),behavior:'instant'});
-    if(t<1){skipFrame=requestAnimationFrame(glide);return;}
-    skipFrame=0;
-    window.scrollTo({top:end,behavior:'instant'});
-    if(location.hash!==skip.hash)history.pushState(null,'',skip.hash);
-    if(keyboard){
-      target.setAttribute('tabindex','-1');
-      target.focus({preventScroll:true});
-    }
-  }
-  skipFrame=requestAnimationFrame(glide);
-});
 
 const initialHash=location.hash;
 if(initialHash){
