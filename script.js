@@ -19,6 +19,51 @@ document.documentElement.addEventListener('pointerleave',()=>{outlinePointer=nul
 
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+// Index-only hero: draw the same original mask paths once on entry, with
+// the first word completing before the second begins. No scroll dependency.
+const autoArt=document.querySelector('.index-only-hero .hero-type-art');
+if(autoArt){
+ const clamp=value=>Math.max(0,Math.min(1,value));
+ const words=['hand','soul'].map(word=>{
+  let total=0;
+  const strokes=[...autoArt.querySelectorAll('[data-handwriting="'+word+'"]')].map(path=>{
+   const length=path.getTotalLength(),start=total;
+   total+=length;
+   path.style.strokeDasharray=String(length);
+   return {path,length,start};
+  });
+  return {strokes,total};
+ });
+ const timePerWord=1350,gap=120,delay=160,duration=delay+2*timePerWord+gap;
+ let frame=0,start;
+ function draw(elapsed){
+  words.forEach(({strokes,total},i)=>{
+   const amount=reduced.matches?1:clamp((elapsed-delay-i*(timePerWord+gap))/timePerWord);
+   strokes.forEach(({path,length,start})=>{
+    const drawn=Math.max(0,Math.min(length,amount*total-start));
+    path.style.strokeDashoffset=String(length-drawn);
+    path.style.visibility=drawn>0?'visible':'hidden';
+   });
+  });
+ }
+ function animate(now){
+  if(start===undefined)start=now;
+  const elapsed=now-start;
+  draw(elapsed);
+  if(elapsed<duration&&!reduced.matches)frame=requestAnimationFrame(animate);
+  else frame=0;
+ }
+ draw(0);
+ if(!reduced.matches)frame=requestAnimationFrame(animate);
+ reduced.addEventListener('change',()=>{
+  if(reduced.matches){
+   if(frame)cancelAnimationFrame(frame);
+   frame=0;draw(duration);
+  }
+ });
+}
+
 const panel=document.querySelector('#experience-panel');
 
 if(panel){
