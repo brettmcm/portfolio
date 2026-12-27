@@ -164,9 +164,7 @@ html.about-modal-open{overflow-y:hidden}
 .about-modal-content>.section{max-width:900px;padding-block:56px 64px}
 .about-modal-content>.section:first-child{padding-top:56px}
 .about-modal-content>.section:last-child{padding-bottom:80px}
-.about-full-experience{margin-top:32px}
-.about-full-experience summary{width:fit-content;cursor:pointer;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.about-experience-detail{margin-top:26px}.about-experience-detail .experience-list{padding-bottom:0}
+.about-tab-panel .experience-list{padding-bottom:0}
 @media(max-width:760px){#about-modal{width:calc(100% - 16px);height:calc(100% - 16px);max-height:calc(100svh - 16px);border-radius:4px}.about-modal-content>.section{padding-block:36px 40px}.about-modal-content>.section:first-child{padding-top:48px}.about-modal-content>.section:last-child{padding-bottom:48px}}
 @media(prefers-reduced-motion:reduce){#about-modal[open]{animation:none}}
 @media print{#about-modal{display:none!important}}
@@ -179,6 +177,4 @@ html.about-modal-open{overflow-y:hidden}
 .about-tabs button:hover{color:var(--ink)}.about-tabs button:focus-visible{outline:2px solid var(--interaction);outline-offset:-2px}
 .about-modal-content>.about-tab-panel{padding-top:24px}
 .about-tab-panel[hidden]{display:none!important}
-.about-tab-panel .section-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.about-tab-panel .section-heading>p,.about-tab-panel .section-heading>div>p{margin-top:0}
 @media(max-width:760px){.about-tabs button{padding-inline:12px}.about-modal-content>.about-tab-panel{padding-top:24px}}
