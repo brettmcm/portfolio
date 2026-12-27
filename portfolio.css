@@ -136,7 +136,7 @@
    the top 70% of the viewport. All work is immediately reachable below it. */
 .index-only-page .index-only-hero{position:relative;height:70vh;height:70svh;max-width:none;min-height:0;overflow:hidden;clip-path:none;background:var(--canvas);color:var(--ink);--ink:inherit;--muted:inherit;--tertiary:inherit;--line:inherit;--interaction:inherit}
 .index-only-page .index-only-hero::after{content:none}
-.index-only-page .index-only-hero .hero-type-art{width:min(56vw,680px);top:50%;left:50%;transform:translate(-50%,-50%)}
+.index-only-page .index-only-hero .hero-type-art{width:min(56vw,680px);top:50%;left:50%;transform:translate(-50%,calc(-50% + var(--hero-parallax,0px)))}
 .index-only-page .index-only-hero .contact-button{background:var(--interaction);border-color:var(--interaction);color:var(--canvas)}
 .index-only-page .index-only-hero .signal-button{background:transparent}
 .index-only-page #work-index{padding-top:0;padding-bottom:32px;--index-indent:0px}

@@ -20,14 +20,15 @@ document.documentElement.addEventListener('pointerleave',()=>{outlinePointer=nul
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
-// Index-only hero: draw the same original mask paths once on entry, with
-// the first word completing before the second begins. No scroll dependency.
-const autoArt=document.querySelector('.index-only-hero .hero-type-art');
-if(autoArt){
+// Index-only hero: scroll draws the original mask paths in order, while
+// the artwork moves at 75% of the page's normal scrolling speed.
+const indexHero=document.querySelector('.index-only-hero');
+if(indexHero){
+ const art=indexHero.querySelector('.hero-type-art');
  const clamp=value=>Math.max(0,Math.min(1,value));
  const words=['hand','soul'].map(word=>{
   let total=0;
-  const strokes=[...autoArt.querySelectorAll('[data-handwriting="'+word+'"]')].map(path=>{
+  const strokes=[...art.querySelectorAll('[data-handwriting="'+word+'"]')].map(path=>{
    const length=path.getTotalLength(),start=total;
    total+=length;
    path.style.strokeDasharray=String(length);
@@ -35,11 +36,15 @@ if(autoArt){
   });
   return {strokes,total};
  });
- const timePerWord=900,gap=80,delay=120,duration=delay+2*timePerWord+gap;
- let frame=0,start;
- function draw(elapsed){
+ let frame=0;
+ function updateIndexHero(){
+  frame=0;
+  const bounds=indexHero.getBoundingClientRect();
+  const scroll=Math.max(0,Math.min(bounds.height,-bounds.top));
+  const progress=reduced.matches?1:clamp(scroll/Math.max(1,bounds.height*.42));
+  art.style.setProperty('--hero-parallax',`${reduced.matches?0:scroll*.25}px`);
   words.forEach(({strokes,total},i)=>{
-   const amount=reduced.matches?1:clamp((elapsed-delay-i*(timePerWord+gap))/timePerWord);
+   const amount=clamp(progress*2-i);
    strokes.forEach(({path,length,start})=>{
     const drawn=Math.max(0,Math.min(length,amount*total-start));
     path.style.strokeDashoffset=String(length-drawn);
@@ -47,21 +52,12 @@ if(autoArt){
    });
   });
  }
- function animate(now){
-  if(start===undefined)start=now;
-  const elapsed=now-start;
-  draw(elapsed);
-  if(elapsed<duration&&!reduced.matches)frame=requestAnimationFrame(animate);
-  else frame=0;
- }
- draw(0);
- if(!reduced.matches)frame=requestAnimationFrame(animate);
- reduced.addEventListener('change',()=>{
-  if(reduced.matches){
-   if(frame)cancelAnimationFrame(frame);
-   frame=0;draw(duration);
-  }
- });
+ function schedule(){if(!frame)frame=requestAnimationFrame(updateIndexHero);}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ addEventListener('pageshow',schedule);
+ reduced.addEventListener('change',schedule);
+ updateIndexHero();
 }
 
 const panel=document.querySelector('#experience-panel');
