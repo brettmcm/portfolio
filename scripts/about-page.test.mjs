@@ -10,5 +10,6 @@ test('About is a continuous standalone page with all ten roles and no modal or t
  const experience=html.match(/<section class="section" id="experience"[^>]*>([\s\S]*?)<\/section>/)[1];
  assert.equal((experience.match(/<article>/g)||[]).length,10);
  assert.match(html,/class="about-nav-link" href="\/about\/" aria-current="page"/);
- assert.match(html,/<h1 class="about-page-title">About<\/h1>/);
+ assert.match(html,/<h1 class="about-page-title">About\.<\/h1>/);
+ assert.equal((html.match(/class="section-heading(?: experience-heading)? case-scene-content"/g)||[]).length,5);
 });
