@@ -1,5 +1,6 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import os, re
+import os, re, sys, signal, subprocess
+from pathlib import Path
 class Handler(SimpleHTTPRequestHandler):
  def send_head(self):
   self.remaining=None
@@ -31,4 +32,33 @@ class Handler(SimpleHTTPRequestHandler):
    data=source.read(min(65536,self.remaining))
    if not data:break
    outputfile.write(data);self.remaining-=len(data)
-ThreadingHTTPServer(('127.0.0.1',int(os.environ.get('PORT','4200'))),Handler).serve_forever()
+def main():
+ # Preview watches the private source folder, not the public GitHub branch.
+ root=Path(__file__).resolve().parent.parent
+ os.chdir(root)
+ server=ThreadingHTTPServer(('127.0.0.1',int(os.environ.get('PORT','4200'))),Handler)
+ watcher=None
+ candidates=[os.environ.get('ABOUT_PHOTO_PYTHON'),sys.executable,str(Path.home()/'.pyenv/shims/python3')]
+ for python in dict.fromkeys(p for p in candidates if p):
+  try:
+   if subprocess.run([python,'-c','import PIL'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0:
+    watcher=subprocess.Popen([python,str(root/'scripts/update-about-photos.py'),'--watch'],cwd=root)
+    break
+  except OSError:
+   continue
+ if watcher is None:
+  print('About photo watcher unavailable: install Pillow or set ABOUT_PHOTO_PYTHON.',flush=True)
+ def stop(signum, frame):
+  raise SystemExit(0)
+ signal.signal(signal.SIGTERM,stop)
+ try:
+  server.serve_forever()
+ finally:
+  server.server_close()
+  if watcher is not None:
+   watcher.terminate()
+   try: watcher.wait(timeout=5)
+   except subprocess.TimeoutExpired: watcher.kill()
+if __name__=='__main__':
+ main()
+
