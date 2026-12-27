@@ -193,11 +193,11 @@
 
 /* The About header uses the same inline gutter and radii as the Work Index.
    Two equally sized groups, each with its own trailing gap, create a seamless seam. */
-.about-photo-strip{--photo-size:max(170px,20vw);--photo-gap:6px;position:relative;margin:0 clamp(20px,3vw,44px);border-radius:4px}
+.about-photo-strip{--photo-height:40vh;--photo-height:40svh;--photo-size:calc(var(--photo-height) * 1.25);--photo-gap:6px;position:relative;margin:0 clamp(20px,3vw,44px);border-radius:4px}
 .about-photo-strip-viewport{overflow:hidden;border-radius:4px}
 .about-photo-strip-track{display:flex;width:max-content;animation:about-photos-scroll 106s linear infinite;will-change:transform}
 .about-photo-strip-group{display:flex;gap:var(--photo-gap);padding-inline-end:var(--photo-gap);flex:none}
-.about-photo-strip-group img{display:block;width:var(--photo-size);height:calc(var(--photo-size) * .8);aspect-ratio:5/4;flex:none;object-fit:cover;border-radius:4px;background:var(--surface)}
+.about-photo-strip-group img{display:block;width:var(--photo-size);height:var(--photo-height);aspect-ratio:5/4;flex:none;object-fit:cover;border-radius:4px;background:var(--surface)}
 @keyframes about-photos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .about-photo-strip.is-offscreen .about-photo-strip-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){

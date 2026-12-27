@@ -26,5 +26,6 @@ test('marquee is 5:4, clips at shared gutter, loops with reduced motion and no v
  assert.match(js,/classList.toggle\('is-offscreen'/);
  assert.doesNotMatch(renderAboutPhotoStrip(),/<button/);
  assert.match(css,/--photo-gap:6px/);
+ assert.match(css,/--photo-height:40vh;--photo-height:40svh/);
  assert.match(css,/\.about-photo-strip-group img\{[^}]*border-radius:4px/);
 });
