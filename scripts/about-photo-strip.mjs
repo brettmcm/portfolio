@@ -17,7 +17,7 @@ export const aboutPhotos=[
  '/images/dusty-times/dt5-stack-DH1tRoxe.webp'
 ];
 export function renderAboutPhotoStrip(){
- const tiles=aboutPhotos.map(src=>'<img '+imageAttributes(src,{sizes:'50vh'})+' alt="" loading="lazy" decoding="async">').join('');
+ const tiles=aboutPhotos.map(src=>'<img '+imageAttributes(src,{sizes:'(max-width: 760px) 30vh, 50vh'})+' alt="" loading="lazy" decoding="async">').join('');
  const group='<div class="about-photo-strip-group" aria-hidden="true">'+tiles+'</div>';
  return '<!-- about-photo-strip:start --><div class="about-photo-strip" data-about-photo-strip><div class="about-photo-strip-viewport"><div class="about-photo-strip-track">'+group+group+'</div></div></div><!-- about-photo-strip:end -->';
 }

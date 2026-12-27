@@ -194,6 +194,7 @@
 /* The About header uses the same inline gutter and radii as the Work Index.
    Two equally sized groups, each with its own trailing gap, create a seamless seam. */
 .about-photo-strip{--photo-height:40vh;--photo-height:40svh;--photo-size:calc(var(--photo-height) * 1.25);--photo-gap:6px;position:relative;margin:0 clamp(20px,3vw,44px);border-radius:4px}
+@media(max-width:760px){.about-photo-strip{--photo-height:24vh;--photo-height:24svh}}
 .about-photo-strip-viewport{overflow:hidden;border-radius:4px}
 .about-photo-strip-track{display:flex;width:max-content;animation:about-photos-scroll 106s linear infinite;will-change:transform}
 .about-photo-strip-group{display:flex;gap:var(--photo-gap);padding-inline-end:var(--photo-gap);flex:none}
