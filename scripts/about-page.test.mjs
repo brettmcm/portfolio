@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+test('About is a continuous standalone page with all ten roles and no modal or tabs',()=>{
+ const html=readFileSync(new URL('../about/index.html',import.meta.url),'utf8');
+ const order=['id="top"','id="about"','id="practice"','id="experience"','id="speaking"','id="contact"','<footer>'];
+ for(let i=1;i<order.length;i++)assert.ok(html.indexOf(order[i-1])>=0&&html.indexOf(order[i-1])<html.indexOf(order[i]),order[i]);
+ assert.doesNotMatch(html,/<dialog|role="tablist"|role="tabpanel"|<details|data-open-about/);
+ const experience=html.match(/<section class="section" id="experience"[^>]*>([\s\S]*?)<\/section>/)[1];
+ assert.equal((experience.match(/<article>/g)||[]).length,10);
+ assert.match(html,/class="about-nav-link" href="\/about\/" aria-current="page"/);
+ assert.match(html,/<h1 class="about-page-title">About<\/h1>/);
+});

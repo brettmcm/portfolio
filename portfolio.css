@@ -152,29 +152,12 @@
 .index-only-page .case-scenes{margin-top:-10vh;margin-top:-10svh;padding-bottom:clamp(52px,8vw,112px)}
 .index-only-page #testimonials{padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(144px,17vw,240px)}
 .index-only-page #contact{padding-top:clamp(80px,13vw,160px)}
-/* A single, independently scrolling About panel; keep the home scroll intact. */
-html.about-modal-open{overflow-y:hidden}
-#about-modal{position:fixed;inset:0;margin:auto;width:min(1240px,calc(100% - 32px));height:calc(100% - 32px);max-height:calc(100svh - 32px);max-width:none;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--canvas);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--scrollbar) transparent}
-#about-modal::backdrop{background:rgb(0 0 0 / .55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#about-modal[open]{animation:about-modal-in 240ms cubic-bezier(.2,.74,.2,1) both}
-@keyframes about-modal-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.about-modal-bar{position:sticky;top:12px;z-index:5;display:flex;justify-content:flex-end;align-items:flex-start;height:0;padding-inline:16px;pointer-events:none}
-.about-close{pointer-events:auto;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:4px;color:var(--muted);background:color-mix(in srgb,var(--canvas) 85%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
-.about-close:hover{color:var(--ink);background:var(--surface)}.about-close:focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
-.about-modal-content>.section{max-width:900px;padding-block:56px 64px}
-.about-modal-content>.section:first-child{padding-top:56px}
-.about-modal-content>.section:last-child{padding-bottom:80px}
-.about-tab-panel .experience-list{padding-bottom:0}
-@media(max-width:760px){#about-modal{width:calc(100% - 16px);height:calc(100% - 16px);max-height:calc(100svh - 16px);border-radius:4px}.about-modal-content>.section{padding-block:36px 40px}.about-modal-content>.section:first-child{padding-top:48px}.about-modal-content>.section:last-child{padding-bottom:48px}}
-@media(prefers-reduced-motion:reduce){#about-modal[open]{animation:none}}
-@media print{#about-modal{display:none!important}}
+/* Standalone About page uses the same full-width navigation and narrow copy. */
+.index-only-page footer,.portfolio-about-page footer{max-width:none;width:100%;padding-inline:clamp(20px,3vw,44px)}
+.portfolio-about-page .about-page-header{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);margin:0}
+.portfolio-about-page #about{padding-top:clamp(56px,8vw,112px)}
+.about-page-title{font-size:var(--heading-2-size);font-weight:var(--heading-2-weight);color:var(--heading-2-color);letter-spacing:normal;line-height:var(--heading-2-line-height);margin:0}
+.portfolio-about-page .experience-list{padding-bottom:0}
+@media(max-width:760px){.portfolio-about-page .about-page-header{padding-top:20px}.portfolio-about-page .about-page-header nav{gap:12px}.portfolio-about-page .wordmark{font-size:14px}.portfolio-about-page .contact-button{padding-inline:11px;min-height:34px;font-size:12px}}
 
-.index-only-page footer{max-width:none;width:100%;padding-inline:clamp(20px,3vw,44px)}
-.about-tabs-wrap{width:100%;max-width:900px;margin:0 auto;padding-inline:clamp(20px,3vw,44px)}
-.about-tabs{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
-.about-tabs button{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;border-radius:0;background:none;color:var(--muted);font:500 13px Switzer,sans-serif;cursor:pointer}
-.about-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.about-tabs button:hover{color:var(--ink)}.about-tabs button:focus-visible{outline:2px solid var(--interaction);outline-offset:-2px}
-.about-modal-content>.about-tab-panel{padding-top:24px}
-.about-tab-panel[hidden]{display:none!important}
-@media(max-width:760px){.about-tabs button{padding-inline:12px}.about-modal-content>.about-tab-panel{padding-top:24px}}
+@media(max-width:760px){.index-contact{display:none!important}.index-controls.is-pinned .index-filters{margin-right:-6px}}

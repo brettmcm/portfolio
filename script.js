@@ -190,57 +190,6 @@ if(cardVideos.length){
 }
 
 
-// Native modal with keyboard focus, backdrop dismissal, and independent scroll.
-const aboutModal=document.querySelector('#about-modal');
-if(aboutModal){
- const opener=document.querySelector('[data-open-about]');
- const close=document.querySelector('#close-about');
- opener.addEventListener('click',event=>{
-  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||typeof aboutModal.showModal!=='function')return;
-  event.preventDefault();
-  if(aboutModal.open)return;
-  aboutModal.showModal();
-  document.documentElement.classList.add('about-modal-open');
-  aboutModal.scrollTop=0;
-  close.focus({preventScroll:true});
- });
- close.addEventListener('click',()=>aboutModal.close());
- aboutModal.addEventListener('close',()=>{
-  document.documentElement.classList.remove('about-modal-open');
-  opener.focus({preventScroll:true});
- });
- aboutModal.addEventListener('click',event=>{
-  if(event.target!==aboutModal)return;
-  const rect=aboutModal.getBoundingClientRect();
-  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)aboutModal.close();
- });
-}
-
-// Tabs keep the biography visible and switch only the supplemental section.
-const aboutTabs=[...document.querySelectorAll('[data-about-tab]')];
-if(aboutTabs.length){
- const tabPanels=aboutTabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
- function selectAboutTab(index,focus=false){
-  aboutTabs.forEach((tab,i)=>{
-   const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
-   tabPanels[i].hidden=!active;
-  });
-  if(focus)aboutTabs[index].focus();
- }
- aboutTabs.forEach((tab,i)=>{
-  tab.addEventListener('click',()=>selectAboutTab(i));
-  tab.addEventListener('keydown',event=>{
-   let next=i;
-   if(event.key==='ArrowRight')next=(i+1)%aboutTabs.length;
-   else if(event.key==='ArrowLeft')next=(i+aboutTabs.length-1)%aboutTabs.length;
-   else if(event.key==='Home')next=0;
-   else if(event.key==='End')next=aboutTabs.length-1;
-   else return;
-   event.preventDefault();selectAboutTab(next,true);
-  });
- });
-}
-
 // The gallery scrolls in normal document flow. Only visible project media
 // plays; the surrounding content does not transform or overlap.
 const projectMedia=[...document.querySelectorAll('.case-gallery-media')].filter(media=>media.querySelector('[data-scene-video],[data-scene-motion]'));
