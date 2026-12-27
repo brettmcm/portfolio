@@ -162,3 +162,6 @@
 @media(max-width:760px){.portfolio-about-page .about-page-header{padding-top:20px}.portfolio-about-page .about-page-header nav{gap:12px}.portfolio-about-page .wordmark{font-size:14px}.portfolio-about-page .contact-button{padding-inline:11px;min-height:34px;font-size:12px}}
 
 @media(max-width:760px){.index-contact{display:none!important}.index-controls.is-pinned .index-filters{margin-right:-6px}}
+
+.portfolio-about-page .section:not(.contact) .section-heading{margin-bottom:56px}
+@media(max-width:760px){.portfolio-about-page .section:not(.contact) .section-heading{margin-bottom:44px}}

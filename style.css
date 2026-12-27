@@ -331,6 +331,8 @@ html:has(.home-page) { overflow-anchor:none; }
 .hero-discipline { position:absolute; z-index:4; left:clamp(20px,3vw,44px); bottom:28px; margin:0; color:#fff; font:11px/1.4 "Departure Mono",monospace; }
 
 /* Quiet About link in the compact portfolio navigation. */
-.about-nav-link{display:inline-flex;align-items:center;min-height:36px;padding-inline:8px;color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;white-space:nowrap}
-.about-nav-link:hover,.about-nav-link[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
-.about-nav-link:focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
+:is(.about-nav-link,.work-nav-link){display:inline-flex;align-items:center;min-height:36px;padding-inline:8px;color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;white-space:nowrap}
+:is(.about-nav-link,.work-nav-link):hover,:is(.about-nav-link,.work-nav-link)[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+:is(.about-nav-link,.work-nav-link):focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
+
+@media(width<=760px){.hero>nav:has(.work-nav-link){gap:12px}.hero>nav:has(.work-nav-link) .proposal-actions{gap:6px}:is(.about-nav-link,.work-nav-link){padding-inline:5px}}
