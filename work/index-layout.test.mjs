@@ -35,11 +35,11 @@ test('video tiles replace project stills without removing Stance artwork',async(
  assert.equal((html.match(/data-video-src=/g)||[]).length,5);
 });
 
-test('home hero remains a separately curated, compact 12-slide sequence',async()=>{
- const home=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const template=home.match(/<template id="hero-slides">([\s\S]*?)<\/template>/)[1].replace(/<!--[\s\S]*?-->/g,'');
- assert.equal((template.match(/<figure\b/g)||[]).length,12);
- assert.ok(!template.includes('data-work-index-hero'));
+test('index-only hero retains the original static brand artwork',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/class="hero scroll-hero index-only-hero"/);
+ for(const cls of ['hero-brand-word','hero-hand-word','hero-build-word','hero-soul-word','hero-system-word'])assert.match(html,new RegExp('class="'+cls+'"'));
+ assert.doesNotMatch(html,/id="hero-slides"|class="hero-background"|class="hero-scroll-track"/);
 });
 
  test('Dusty Times video is center-cropped and Graphic includes illustration',async()=>{
@@ -53,22 +53,13 @@ test('home hero remains a separately curated, compact 12-slide sequence',async()
   assert.ok(cards.filter(c=>c.title==='Illustration & apparel').every(c=>c.categories.includes('graphic')));
  });
 
-test('single page contains four selected case studies and the embedded index',async()=>{
+test('index-only page preserves the Work Index and hides the other sections',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const selected=html.match(/<div class="case-scenes" id="case-studies"[\s\S]*?<div class="case-deck-outro">/)[0];
- assert.equal((selected.match(/class="case-scene-link [^"]+"/g)||[]).length,4);
- assert.doesNotMatch(selected,/work-tile--logo/);
- assert.equal((selected.match(/class="case-scene-title"/g)||[]).length,4);
- assert.doesNotMatch(selected,/class="case-wordmark"|View case study|case-scene-pause/);
- assert.equal((selected.match(/class="case-scene-description"/g)||[]).length,4);
- assert.equal((selected.match(/class="case-scene-more">View more</g)||[]).length,4);
- assert.ok(html.indexOf('id="case-studies"')<html.indexOf('id="about"'));
- assert.ok(html.indexOf('id="about"')<html.indexOf('id="work-index"'));
- assert.equal((html.match(/class="case-scene" data-case=/g)||[]).length,4);
- assert.equal((html.match(/data-scene-video=/g)||[]).length,3);
- assert.equal((html.match(/data-scene-motion=/g)||[]).length,1);
- assert.match(html,/<a class="index-skip" href="#testimonials" aria-label="Skip to end of Work Index"/);
- for(const id of ['about','practice','experience','testimonials','speaking','contact'])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.ok(html.indexOf('id="top"')<html.indexOf('id="work-index"'));
+ assert.doesNotMatch(html,/id="case-studies"|id="about"|id="testimonials"|id="practice"|id="experience"|id="speaking"|id="contact"/);
+ assert.match(html,/<a class="index-skip" href="#index-end" aria-label="Skip to end of Work Index"/);
+ assert.match(html,/id="index-end"/);
+ assert.equal((html.match(/class="index-item"/g)||[]).length,98);
  assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);
 });
 
