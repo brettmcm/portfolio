@@ -151,7 +151,8 @@
 /* Selected work and testimonials lead into the uncaptioned index. */
 .index-only-page .case-scenes{margin-top:-10vh;margin-top:-10svh;padding-bottom:clamp(52px,8vw,112px)}
 .index-only-page #testimonials{padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(144px,17vw,240px)}
-.index-only-page #contact{padding-top:clamp(80px,13vw,160px)}
+.portfolio-contact-module{padding-top:clamp(72px,8vw,96px);padding-bottom:clamp(96px,12vw,144px)}
+.portfolio-contact-module .contact-row{display:grid;grid-template-columns:1fr;justify-items:start;align-items:start;gap:24px}
 /* Standalone About page uses the same full-width navigation and narrow copy. */
 .index-only-page footer,.portfolio-about-page footer{max-width:none;width:100%;padding-inline:clamp(20px,3vw,44px)}
 .portfolio-about-page .about-page-header{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);margin:0}
