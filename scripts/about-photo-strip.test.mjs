@@ -25,6 +25,6 @@ test('marquee is square, clips at shared gutter, loops with reduced motion and n
  assert.match(css,/prefers-reduced-motion:reduce\)\{\s*\.about-photo-strip-track\{animation:none/);
  assert.match(js,/classList.toggle\('is-offscreen'/);
  assert.doesNotMatch(renderAboutPhotoStrip(),/<button/);
- assert.match(css,/--photo-gap:0px/);
- assert.match(css,/\.about-photo-strip-group img\{[^}]*border-radius:0/);
+ assert.match(css,/--photo-gap:6px/);
+ assert.match(css,/\.about-photo-strip-group img\{[^}]*border-radius:4px/);
 });
