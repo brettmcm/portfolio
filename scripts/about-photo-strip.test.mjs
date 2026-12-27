@@ -16,12 +16,15 @@ test('About photo strip uses existing Work Index image sources and repeats a com
  assert.equal((groups[0].match(/<img /g)||[]).length,aboutPhotos.length);
  assert.doesNotMatch(read('index.html'),/data-about-photo-strip/);
 });
-test('marquee is square, clips at shared gutter, loops with reduced motion and pause controls',()=>{
+test('marquee is square, clips at shared gutter, loops with reduced motion and no visible controls',()=>{
  const css=read('portfolio.css'),js=read('script.js');
  assert.match(css,/\.about-photo-strip\{[^}]*margin:0 clamp\(20px,3vw,44px\);border-radius:4px/);
  assert.match(css,/\.about-photo-strip-group img\{[^}]*aspect-ratio:1/);
- assert.match(css,/animation:about-photos-scroll 90s linear infinite/);
+ assert.match(css,/animation:about-photos-scroll 106s linear infinite/);
  assert.match(css,/translate3d\(-50%,0,0\)/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\s*\.about-photo-strip-track\{animation:none/);
- assert.match(js,/classList.toggle\('is-paused'\)/);
+ assert.match(js,/classList.toggle\('is-offscreen'/);
+ assert.doesNotMatch(renderAboutPhotoStrip(),/<button/);
+ assert.match(css,/--photo-gap:0px/);
+ assert.match(css,/\.about-photo-strip-group img\{[^}]*border-radius:0/);
 });

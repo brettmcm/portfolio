@@ -384,6 +384,7 @@ footer.site-footer{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);f
 .site-nav :is(.work-nav-link,.about-nav-link){opacity:.7;transition:opacity 160ms ease}
 .site-nav :is(.work-nav-link,.about-nav-link):is([aria-current="page"],:hover,:focus-visible){opacity:1}
 .site-nav :is(.work-nav-link,.about-nav-link):is(:hover,:focus-visible)>.nav-ink-ring path{stroke-dashoffset:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.site-nav :is(.work-nav-link,.about-nav-link):hover>.nav-ink-ring path{transition-delay:110ms}}
 .site-nav:has(:is(.work-nav-link,.about-nav-link):hover) :is(.work-nav-link,.about-nav-link):not(:hover)>.nav-ink-ring path{stroke-dashoffset:100}
 @media(prefers-reduced-motion:reduce){.nav-ink-ring path,.site-nav :is(.work-nav-link,.about-nav-link){transition:none}}
 

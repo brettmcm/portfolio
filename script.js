@@ -2,13 +2,6 @@
 // CSS tracks loop without layout writes, and users can pause it.
 const aboutPhotoStrip=document.querySelector('[data-about-photo-strip]');
 if(aboutPhotoStrip){
- const toggle=aboutPhotoStrip.querySelector('.about-photo-strip-toggle');
- toggle.hidden=false;
- toggle.addEventListener('click',()=>{
-  const paused=aboutPhotoStrip.classList.toggle('is-paused');
-  toggle.setAttribute('aria-pressed',String(paused));
-  toggle.setAttribute('aria-label',paused?'Resume scrolling photos':'Pause scrolling photos');
- });
  if(typeof IntersectionObserver!=='undefined'){
   new IntersectionObserver(([entry])=>aboutPhotoStrip.classList.toggle('is-offscreen',!entry.isIntersecting)).observe(aboutPhotoStrip);
  }

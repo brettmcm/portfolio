@@ -17,9 +17,9 @@ export const aboutPhotos=[
  '/images/dusty-times/dt5-stack-DH1tRoxe.webp'
 ];
 export function renderAboutPhotoStrip(){
- const tiles=aboutPhotos.map(src=>'<img '+imageAttributes(src,{sizes:'(max-width: 847px) 144px, 17vw'})+' alt="" loading="lazy" decoding="async">').join('');
+ const tiles=aboutPhotos.map(src=>'<img '+imageAttributes(src,{sizes:'(max-width: 850px) 170px, 20vw'})+' alt="" loading="lazy" decoding="async">').join('');
  const group='<div class="about-photo-strip-group" aria-hidden="true">'+tiles+'</div>';
- return '<!-- about-photo-strip:start --><div class="about-photo-strip" data-about-photo-strip><div class="about-photo-strip-viewport"><div class="about-photo-strip-track">'+group+group+'</div></div><button type="button" class="about-photo-strip-toggle" aria-label="Pause scrolling photos" aria-pressed="false" hidden><span aria-hidden="true"></span></button></div><!-- about-photo-strip:end -->';
+ return '<!-- about-photo-strip:start --><div class="about-photo-strip" data-about-photo-strip><div class="about-photo-strip-viewport"><div class="about-photo-strip-track">'+group+group+'</div></div></div><!-- about-photo-strip:end -->';
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const path=new URL('../about/index.html',import.meta.url),html=await readFile(path,'utf8');
