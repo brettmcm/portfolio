@@ -19,6 +19,10 @@ test('rings are decorative, shared, and keep active state semantic',()=>{
  const nav=renderHeaderNav(active);
  assert.equal([...nav.matchAll(/class="nav-ink-ring"/g)].length,2);
  assert.equal([...nav.matchAll(/pathLength="100"/g)].length,2);
+ assert.match(nav,/id="pencil-work"/);
+ assert.match(nav,/id="pencil-about"/);
+ const paths=[...nav.matchAll(/pathLength="100" filter="[^"]+" d="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(paths).size,2);
  assert.equal([...nav.matchAll(/aria-current="page"/g)].length,active?1:0);
  }
  const css=read('style.css');
