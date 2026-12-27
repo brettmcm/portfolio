@@ -216,6 +216,31 @@ if(aboutModal){
  });
 }
 
+// Tabs keep the biography visible and switch only the supplemental section.
+const aboutTabs=[...document.querySelectorAll('[data-about-tab]')];
+if(aboutTabs.length){
+ const tabPanels=aboutTabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ function selectAboutTab(index,focus=false){
+  aboutTabs.forEach((tab,i)=>{
+   const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
+   tabPanels[i].hidden=!active;
+  });
+  if(focus)aboutTabs[index].focus();
+ }
+ aboutTabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>selectAboutTab(i));
+  tab.addEventListener('keydown',event=>{
+   let next=i;
+   if(event.key==='ArrowRight')next=(i+1)%aboutTabs.length;
+   else if(event.key==='ArrowLeft')next=(i+aboutTabs.length-1)%aboutTabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=aboutTabs.length-1;
+   else return;
+   event.preventDefault();selectAboutTab(next,true);
+  });
+ });
+}
+
 // The gallery scrolls in normal document flow. Only visible project media
 // plays; the surrounding content does not transform or overlap.
 const projectMedia=[...document.querySelectorAll('.case-gallery-media')].filter(media=>media.querySelector('[data-scene-video],[data-scene-motion]'));
