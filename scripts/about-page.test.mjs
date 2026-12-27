@@ -13,7 +13,7 @@ test('About is a continuous standalone page with selected roles and a Full Exper
  const dialog=html.match(/<dialog id="experience-panel"[\s\S]*?<\/dialog>/)[0];
  assert.equal((dialog.match(/<article>/g)||[]).length,10);
  assert.match(html,/class="about-nav-link" href="\/about\/" aria-current="page"/);
- assert.match(html,/<a class="work-nav-link" href="\/">Work<\/a>/);
+ assert.match(html,/<a class="work-nav-link" href="\/">Work<svg class="nav-ink-ring"/);
  assert.match(html,/<h1 class="about-page-title">About\.<\/h1>/);
  assert.equal((html.match(/class="section-heading(?: experience-heading)? case-scene-content"/g)||[]).length,5);
 });

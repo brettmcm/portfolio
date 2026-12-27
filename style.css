@@ -333,7 +333,7 @@ html:has(.home-page) { overflow-anchor:none; }
 
 /* Shared navigation: current and hovered labels use the accent, without an underline. */
 :is(.about-nav-link,.work-nav-link){--nav-link-pad:8px;position:relative;display:inline-flex;align-items:center;min-height:36px;padding-inline:var(--nav-link-pad);color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;white-space:nowrap}
-:is(.about-nav-link,.work-nav-link):is([aria-current="page"],[aria-current="location"],:hover){color:var(--accent)}
+:is(.about-nav-link,.work-nav-link):is([aria-current="page"],[aria-current="location"],:hover){color:var(--ink)}
 :is(.about-nav-link,.work-nav-link):focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
 .about-nav-link + :is(.contact-button,.pdf-button){margin-inline-start:10px}
 @media(width<=760px){.hero>nav:has(.work-nav-link){gap:12px}.hero>nav:has(.work-nav-link) .proposal-actions{gap:6px}:is(.about-nav-link,.work-nav-link){--nav-link-pad:5px}.about-nav-link + :is(.contact-button,.pdf-button){margin-inline-start:5px}}
@@ -375,3 +375,11 @@ footer.site-footer{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);f
 .site-footer .case-top:hover{color:var(--accent)}
 .site-footer .case-top:focus-visible{outline:2px solid var(--interaction);outline-offset:3px}
 @media print{footer.site-footer .case-top{display:none}}
+
+/* A quick, hand-drawn ring rather than an active text color. */
+.hero > nav.site-nav :is(.work-nav-link,.about-nav-link):hover{color:var(--ink)}
+.nav-ink-ring{position:absolute;left:-3px;right:-3px;top:50%;width:calc(100% + 6px);height:29px;transform:translateY(-50%) rotate(-3deg);pointer-events:none;overflow:visible;color:var(--accent)}
+.nav-ink-ring path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1)}
+.site-nav :is([aria-current="page"],:hover,:focus-visible)>.nav-ink-ring path{stroke-dashoffset:0}
+.site-nav [aria-current="page"]>.nav-ink-ring path{transition:none}
+@media(prefers-reduced-motion:reduce){.nav-ink-ring path{transition:none}}
