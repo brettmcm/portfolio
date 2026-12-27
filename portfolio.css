@@ -190,3 +190,25 @@
   }
  }
 }
+
+/* The About header uses the same inline gutter and radii as the Work Index.
+   Two equally sized groups, each with its own trailing gap, create a seamless seam. */
+.about-photo-strip{--photo-size:max(144px,17vw);--photo-gap:6px;position:relative;margin:0 clamp(20px,3vw,44px);border-radius:4px}
+.about-photo-strip-viewport{overflow:hidden;border-radius:4px}
+.about-photo-strip-track{display:flex;width:max-content;animation:about-photos-scroll 90s linear infinite;will-change:transform}
+.about-photo-strip-group{display:flex;gap:var(--photo-gap);padding-inline-end:var(--photo-gap);flex:none}
+.about-photo-strip-group img{display:block;width:var(--photo-size);height:var(--photo-size);aspect-ratio:1;flex:none;object-fit:cover;border-radius:4px;background:var(--surface)}
+@keyframes about-photos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.about-photo-strip:is(.is-paused,.is-offscreen) .about-photo-strip-track{animation-play-state:paused}
+.about-photo-strip-toggle{position:absolute;bottom:8px;right:8px;border:0;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;width:30px;height:30px;display:grid;place-items:center;opacity:0;transition:opacity 160ms ease;cursor:pointer}
+.about-photo-strip-toggle[hidden]{display:none}
+.about-photo-strip-toggle span{width:10px;height:11px;border-left:2px solid currentColor;border-right:2px solid currentColor}
+.about-photo-strip-toggle[aria-pressed="true"] span{height:0;width:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.about-photo-strip:is(:hover,:focus-within) .about-photo-strip-toggle,.about-photo-strip.is-paused .about-photo-strip-toggle{opacity:1}
+@media(pointer:coarse){.about-photo-strip-toggle{opacity:.65}}
+@media(prefers-reduced-motion:reduce){
+ .about-photo-strip-track{animation:none;will-change:auto}
+ .about-photo-strip-group+.about-photo-strip-group{display:none}
+ .about-photo-strip-viewport{overflow-x:auto}
+ .about-photo-strip-toggle{display:none}
+}
