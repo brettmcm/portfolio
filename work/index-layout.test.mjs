@@ -59,7 +59,7 @@ test('minimal portfolio presents case studies, testimonials, index, and contact;
  for(let i=1;i<order.length;i++)assert.ok(html.indexOf(order[i-1])>=0&&html.indexOf(order[i-1])<html.indexOf(order[i]),order[i]);
  assert.equal((html.match(/data-case="/g)||[]).length,4);
  assert.doesNotMatch(html,/<h2[^>]*>Testimonials<\/h2>/);
- assert.match(html,/<a class="work-nav-link" href="\/" aria-current="page">Work<\/a>/);
+ assert.match(html,/<a class="work-nav-link" href="\/" aria-current="page">Work<svg class="nav-ink-ring"/);
  assert.doesNotMatch(html,/id="about-modal"|id="about"|id="practice"|id="experience"|id="speaking"|data-about-tab/);
  assert.match(html,/<div class="section-heading index-intro case-scene-content"><h2 id="work-index-title">Work Index\.<\/h2><p>A broader selection of work across disciplines\.<\/p><\/div>/);
  assert.match(html,/<a class="index-contact" href="mailto:hello@brettmcm.com">Contact<\/a>/);
