@@ -36,7 +36,7 @@ const animations=new Map();
 const imageSizes=new Map([...grid.querySelectorAll('img[srcset]')].map(img=>[img,img.getAttribute('sizes')]));
 let singleColumn=false;
 let active=new Set(),activeFilter='all',lastWidth=0,layoutFrame=0;
-let columnProgress=0;
+let columnProgress=0,lastWrittenColumnProgress=null;
 const translate=(x,y)=>`translate3d(${x}px,${y}px,0)`;
 grid.classList.add('is-masonry');
 
@@ -44,7 +44,7 @@ function updateColumnScroll(override=null){
   const rect=grid.getBoundingClientRect();
   const inset=controls.offsetHeight+(parseFloat(getComputedStyle(controls).marginBottom)||0);
   columnProgress=singleColumn?0:reduce.matches?1:(override??columnScrollProgress(rect.top,rect.height,window.innerHeight,inset));
-  grid.style.setProperty('--column-progress',columnProgress);
+  if(columnProgress!==lastWrittenColumnProgress){grid.style.setProperty('--column-progress',columnProgress);lastWrittenColumnProgress=columnProgress;}
 }
 function snapshot(){
   const g=grid.getBoundingClientRect(),positions=new Map();

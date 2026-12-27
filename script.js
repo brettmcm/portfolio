@@ -25,6 +25,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const indexHero=document.querySelector('.index-only-hero');
 if(indexHero){
  const art=indexHero.querySelector('.hero-type-art');
+ // On touch/mobile, the compositor owns movement; avoid lagging behind async scrolling.
+ const mobileMotion=matchMedia('(max-width: 760px), (pointer: coarse)');
  const clamp=value=>Math.max(0,Math.min(1,value));
  const words=['hand','soul'].map(word=>{
   let total=0;
@@ -32,23 +34,30 @@ if(indexHero){
    const length=path.getTotalLength(),start=total;
    total+=length;
    path.style.strokeDasharray=String(length);
-   return {path,length,start};
+   return {path,length,start,lastDrawn:null};
   });
   return {strokes,total};
  });
- let frame=0,visible=true,lastScroll=-1,lastHeight=-1,lastReduced=null;
+ let frame=0,visible=true,lastScroll=-1,lastHeight=-1,lastReduced=null,lastMobile=null,lastProgress=null,lastParallax=null;
  function updateIndexHero(){
   frame=0;
   const bounds=indexHero.getBoundingClientRect();
   const scroll=Math.max(0,Math.min(bounds.height,-bounds.top));
-  if(scroll===lastScroll&&bounds.height===lastHeight&&reduced.matches===lastReduced)return;
-  lastScroll=scroll;lastHeight=bounds.height;lastReduced=reduced.matches;
+  if(scroll===lastScroll&&bounds.height===lastHeight&&reduced.matches===lastReduced&&mobileMotion.matches===lastMobile)return;
+  lastScroll=scroll;lastHeight=bounds.height;lastReduced=reduced.matches;lastMobile=mobileMotion.matches;
   const progress=reduced.matches?1:clamp(scroll/Math.max(1,bounds.height*.42));
-  art.style.setProperty('--hero-parallax',`${reduced.matches?0:scroll*.25}px`);
+  const offset=mobileMotion.matches||reduced.matches?0:scroll*.25;
+  if(offset!==lastParallax){art.style.setProperty('--hero-parallax',`${offset}px`);lastParallax=offset;}
+  // Skip repainting completed masks on every fast scroll frame.
+  if(progress===lastProgress)return;
+  lastProgress=progress;
   words.forEach(({strokes,total},i)=>{
    const amount=clamp(progress*2-i);
-   strokes.forEach(({path,length,start})=>{
+   strokes.forEach(stroke=>{
+    const {path,length,start}=stroke;
     const drawn=Math.max(0,Math.min(length,amount*total-start));
+    if(stroke.lastDrawn===drawn)return;
+    stroke.lastDrawn=drawn;
     path.style.strokeDashoffset=String(length-drawn);
     path.style.visibility=drawn>0?'visible':'hidden';
    });
@@ -65,6 +74,7 @@ if(indexHero){
  addEventListener('resize',schedule);
  addEventListener('pageshow',schedule);
  reduced.addEventListener('change',schedule);
+ mobileMotion.addEventListener('change',schedule);
  updateIndexHero();
 }
 

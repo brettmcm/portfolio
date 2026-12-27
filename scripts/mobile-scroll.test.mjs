@@ -59,7 +59,7 @@ test('new index hero uses stable small viewport units and stops handwriting work
  const path={style:{},getTotalLength:()=>100};
  const art={querySelectorAll:()=>[path],style:{setProperty:(k,v)=>writes.push([k,v])}};
  const hero={querySelector:()=>art,getBoundingClientRect:()=>({height,top})};
- const ctx={document:{querySelector:()=>hero},reduced:preference(),addEventListener:(e,f)=>handlers[e]=f,requestAnimationFrame:f=>{frames.set(++frameId,f);return frameId;},cancelAnimationFrame:i=>frames.delete(i),IntersectionObserver:class{constructor(cb){observers.push(cb)}observe(){}}};
+ const ctx={document:{querySelector:()=>hero},reduced:preference(),matchMedia:()=>preference(),addEventListener:(e,f)=>handlers[e]=f,requestAnimationFrame:f=>{frames.set(++frameId,f);return frameId;},cancelAnimationFrame:i=>frames.delete(i),IntersectionObserver:class{constructor(cb){observers.push(cb)}observe(){}}};
  const flush=()=>{const q=[...frames.values()];frames.clear();q.forEach(f=>f())};
  vm.runInNewContext(indexCode,ctx);
  assert.match(galleryCSS,/\.index-only-page \.index-only-hero\{[^}]*height:85vh;height:85svh/);
@@ -68,4 +68,20 @@ test('new index hero uses stable small viewport units and stops handwriting work
  top=-100;handlers.scroll();flush();assert.deepEqual(writes.at(-1),['--hero-parallax','25px']);
  observers[0]([{isIntersecting:false}]);handlers.scroll();assert.equal(frames.size,0);
  top=-50;observers[0]([{isIntersecting:true}]);flush();assert.deepEqual(writes.at(-1),['--hero-parallax','12.5px']);
+});
+
+test('touch hero never uses a scroll-following JavaScript transform or repaints completed masks',()=>{
+ const code=source.slice(source.indexOf('// Index-only hero:'),source.indexOf('const panel='));
+ const handlers={},frames=new Map(),writes=[];let frameId=0,top=0,dashWrites=0;
+ const path=()=>({style:{set strokeDashoffset(value){dashWrites++}},getTotalLength:()=>100});
+ const hand=path(),soul=path();
+ const art={querySelectorAll:q=>q.includes('hand"')?[hand]:[soul],style:{setProperty:(k,v)=>writes.push([k,v])}};
+ const hero={querySelector:()=>art,getBoundingClientRect:()=>({height:718,top})};
+ vm.runInNewContext(code,{document:{querySelector:()=>hero},reduced:preference(),matchMedia:()=>preference(true),addEventListener:(e,f)=>handlers[e]=f,requestAnimationFrame:f=>{frames.set(++frameId,f);return frameId;},cancelAnimationFrame:id=>frames.delete(id)});
+ const scrollTo=y=>{top=-y;handlers.scroll();const q=[...frames.values()];frames.clear();q.forEach(f=>f());};
+ scrollTo(400);const completeWrites=dashWrites;scrollTo(500);scrollTo(600);
+ assert.deepEqual(writes,[['--hero-parallax','0px']]);
+ assert.equal(dashWrites,completeWrites);
+ assert.match(galleryCSS,/animation-timeline:--hero-exit/);
+ assert.match(galleryCSS,/animation-range:exit 0% exit 100%/);
 });

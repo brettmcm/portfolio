@@ -170,3 +170,24 @@
 .portfolio-about-page .experience-heading.case-scene-content>div{max-width:30ch}
 .portfolio-about-page .experience-heading #full-experience{flex-shrink:0}
 @media(max-width:760px){.portfolio-about-page .experience-heading.case-scene-content{gap:12px;flex-wrap:wrap}}
+
+/* Touch scroll runs asynchronously in mobile browsers. Let native scrolling
+   position the art, not a JS transform that can trail the scroll gesture. */
+@media (max-width:760px), (pointer:coarse) {
+ .index-only-page .index-only-hero .hero-type-art {transform:translate3d(-50%,-50%,0)}
+ @supports (view-timeline-name:--hero-exit) and (animation-timeline:--hero-exit) and (animation-range:exit 0% exit 100%) {
+  @media (prefers-reduced-motion:no-preference) {
+   .index-only-page .index-only-hero {view-timeline-name:--hero-exit;view-timeline-axis:block}
+   .index-only-page .index-only-hero .hero-type-art {
+    animation:mobile-hero-parallax 1s linear both;
+    animation-timeline:--hero-exit;
+    animation-range:exit 0% exit 100%;
+    will-change:transform;
+   }
+   @keyframes mobile-hero-parallax {
+    from {transform:translate3d(-50%,-50%,0)}
+    to {transform:translate3d(-50%,calc(-50% + 21.25svh),0)}
+   }
+  }
+ }
+}
