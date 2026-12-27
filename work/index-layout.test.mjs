@@ -66,7 +66,7 @@ test('minimal portfolio presents case studies, testimonials, index, and contact;
  assert.doesNotMatch(html,/class="index-skip"|class="index-video-pause"/);
  assert.match(html,/id="index-end"/);
  assert.doesNotMatch(html,/class="index-home-mark"/);
- assert.match(html,/<a class="about-nav-link" href="\/about\/">About<\/a>/);
+ assert.match(html,/<a class="about-nav-link" href="\/about\/">About<svg class="nav-ink-ring"/);
  assert.doesNotMatch(html,/class="pdf-button signal-button"/);
  assert.equal((html.match(/class="index-item"/g)||[]).length,98);
  assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);
