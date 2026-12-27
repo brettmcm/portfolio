@@ -16,10 +16,10 @@ test('About photo strip uses existing Work Index image sources and repeats a com
  assert.equal((groups[0].match(/<img /g)||[]).length,aboutPhotos.length);
  assert.doesNotMatch(read('index.html'),/data-about-photo-strip/);
 });
-test('marquee is square, clips at shared gutter, loops with reduced motion and no visible controls',()=>{
+test('marquee is 5:4, clips at shared gutter, loops with reduced motion and no visible controls',()=>{
  const css=read('portfolio.css'),js=read('script.js');
  assert.match(css,/\.about-photo-strip\{[^}]*margin:0 clamp\(20px,3vw,44px\);border-radius:4px/);
- assert.match(css,/\.about-photo-strip-group img\{[^}]*aspect-ratio:1/);
+ assert.match(css,/\.about-photo-strip-group img\{[^}]*aspect-ratio:5\/4/);
  assert.match(css,/animation:about-photos-scroll 106s linear infinite/);
  assert.match(css,/translate3d\(-50%,0,0\)/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\s*\.about-photo-strip-track\{animation:none/);
