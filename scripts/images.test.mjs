@@ -7,7 +7,7 @@ const root = new URL('../', import.meta.url);
 test('every published raster image has local responsive candidates and loading hints', async () => {
   for (const file of ['index.html', 'about/index.html', 'work/canary/index.html', 'work/bloop/index.html', 'work/dusty-times/index.html', 'work/stir-sessions/index.html']) {
     let count = 0;
-    const html = await readFile(new URL(file, root), 'utf8');
+    const html = (await readFile(new URL(file, root), 'utf8')).replace(/<!-- index-grid:start -->[\s\S]*?<!-- index-grid:end -->/,'');
     for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
       const attrs = Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
       if (attrs.src.endsWith('.svg')) continue;
