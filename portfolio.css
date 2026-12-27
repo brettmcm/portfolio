@@ -150,7 +150,7 @@
 
 /* Selected work and testimonials lead into the uncaptioned index. */
 .index-only-page .case-scenes{margin-top:-10vh;margin-top:-10svh;padding-bottom:clamp(52px,8vw,112px)}
-.index-only-page #testimonials{padding-top:0;padding-bottom:clamp(96px,13vw,180px)}
+.index-only-page #testimonials{padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(144px,17vw,240px)}
 .index-only-page #contact{padding-top:clamp(80px,13vw,160px)}
 /* A single, independently scrolling About panel; keep the home scroll intact. */
 html.about-modal-open{overflow-y:hidden}
