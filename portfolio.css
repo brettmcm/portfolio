@@ -153,7 +153,6 @@
 .portfolio-contact-module{padding-top:clamp(72px,8vw,96px);padding-bottom:clamp(96px,12vw,144px)}
 .portfolio-contact-module .contact-row{display:grid;grid-template-columns:1fr;justify-items:start;align-items:start;gap:24px}
 /* Standalone About page uses the same full-width navigation and narrow copy. */
-.index-only-page footer,.portfolio-about-page footer{max-width:none;width:100%;padding-inline:clamp(20px,3vw,44px)}
 .portfolio-about-page .about-page-header{max-width:none;width:100%;padding:0;margin:0}
 .portfolio-about-page #about{padding-top:clamp(56px,8vw,112px)}
 .section-heading.case-scene-content :is(h1,h2){display:inline;font:inherit;font-weight:600;letter-spacing:inherit;color:var(--ink);margin:0 .16em 0 0}

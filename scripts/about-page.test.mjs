@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 
 test('About is a continuous standalone page with selected roles and a Full Experience modal',()=>{
  const html=readFileSync(new URL('../about/index.html',import.meta.url),'utf8');
- const order=['id="top"','id="about"','id="practice"','id="experience"','id="speaking"','id="contact"','<footer>'];
+ const order=['id="top"','id="about"','id="practice"','id="experience"','id="speaking"','id="contact"','<footer class="site-footer">'];
  for(let i=1;i<order.length;i++)assert.ok(html.indexOf(order[i-1])>=0&&html.indexOf(order[i-1])<html.indexOf(order[i]),order[i]);
  assert.doesNotMatch(html,/id="about-modal"|role="tablist"|role="tabpanel"|<details|data-open-about/);
  const experience=html.match(/<section class="section" id="experience"[^>]*>([\s\S]*?)<\/section>/)[1];

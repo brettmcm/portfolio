@@ -55,7 +55,7 @@ test('index-only hero retains the original static brand artwork',async()=>{
 
 test('minimal portfolio presents case studies, testimonials, index, and contact; About is separate',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const order=['id="top"','id="case-studies"','id="testimonials"','id="work-index"','id="contact"','<footer>','</main>'];
+ const order=['id="top"','id="case-studies"','id="testimonials"','id="work-index"','id="contact"','<footer class="site-footer">','</main>'];
  for(let i=1;i<order.length;i++)assert.ok(html.indexOf(order[i-1])>=0&&html.indexOf(order[i-1])<html.indexOf(order[i]),order[i]);
  assert.equal((html.match(/data-case="/g)||[]).length,4);
  assert.doesNotMatch(html,/<h2[^>]*>Testimonials<\/h2>/);
