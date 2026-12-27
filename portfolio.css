@@ -145,3 +145,10 @@
 @media(prefers-color-scheme:light){.index-only-page .index-only-hero .hero-type-art{filter:brightness(0)}}
 @media(max-width:760px){.index-only-page .index-only-hero .hero-type-art{width:min(82vw,480px)}.index-only-page #work-index{padding-bottom:20px}}
 @media(max-height:400px){.index-only-page .index-only-hero .hero-type-art{width:min(48vw,440px);top:58%}}
+
+/* The brand mark joins the filter row only when it is pinned. */
+.index-home-mark{position:absolute;left:var(--index-gutter);display:inline-flex;align-items:center;justify-content:flex-start;width:30px;min-height:36px;color:var(--ink);visibility:hidden;opacity:0;pointer-events:none;text-decoration:none;transition:opacity 180ms ease,visibility 180ms}
+.index-controls.is-pinned .index-home-mark{visibility:visible;opacity:1;pointer-events:auto;transition-delay:70ms,0ms}
+.index-controls.is-pinned .index-filters{margin-left:30px}
+.index-home-mark:focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.index-home-mark,.index-controls.is-pinned .index-home-mark{transition:none}}

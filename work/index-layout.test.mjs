@@ -60,6 +60,9 @@ test('index-only page preserves the Work Index and hides the other sections',asy
  assert.match(html,/<a class="index-contact" href="mailto:hello@brettmcm.com">Contact<\/a>/);
  assert.doesNotMatch(html,/class="index-skip"|class="index-video-pause"/);
  assert.match(html,/id="index-end"/);
+ assert.match(html,/<a class="index-home-mark" href="#top" aria-label="Back to top">/);
+ assert.match(html,/<a class="about-nav-link" href="\/about\/">About<\/a>/);
+ assert.doesNotMatch(html,/class="pdf-button signal-button"/);
  assert.equal((html.match(/class="index-item"/g)||[]).length,98);
  assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);
 });

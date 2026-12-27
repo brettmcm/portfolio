@@ -329,3 +329,8 @@ footer > a:not(.wordmark) { text-underline-offset:4px; }
 html:has(.home-page) { overflow-anchor:none; }
 
 .hero-discipline { position:absolute; z-index:4; left:clamp(20px,3vw,44px); bottom:28px; margin:0; color:#fff; font:11px/1.4 "Departure Mono",monospace; }
+
+/* Quiet About link in the compact portfolio navigation. */
+.about-nav-link{display:inline-flex;align-items:center;min-height:36px;padding-inline:8px;color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;white-space:nowrap}
+.about-nav-link:hover,.about-nav-link[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+.about-nav-link:focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
