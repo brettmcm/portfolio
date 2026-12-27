@@ -29,4 +29,7 @@ test('rings are decorative, shared, and keep active state semantic',()=>{
  assert.match(css,/stroke-dashoffset:100/);
  assert.match(css,/stroke-dashoffset:0/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.nav-ink-ring/);
+ assert.match(css,/\.site-nav :is\(\.work-nav-link,\.about-nav-link\)\{opacity:\.7/);
+ assert.match(css,/\[aria-current="page"\],:hover,:focus-visible\)\{opacity:1/);
+ assert.doesNotMatch(css,/\[aria-current="page"\]\)?>\.nav-ink-ring path\{stroke-dashoffset:0/);
 });

@@ -380,8 +380,11 @@ footer.site-footer{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);f
 .hero > nav.site-nav :is(.work-nav-link,.about-nav-link):hover{color:var(--ink)}
 .nav-ink-ring{position:absolute;left:-3px;right:-3px;top:50%;width:calc(100% + 6px);height:29px;transform:translateY(-50%) rotate(-3deg);pointer-events:none;overflow:visible;color:var(--interaction)}
 .nav-ink-ring path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.92;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1)}
-.site-nav :is([aria-current="page"],:hover,:focus-visible)>.nav-ink-ring path{stroke-dashoffset:0}
-.site-nav [aria-current="page"]>.nav-ink-ring path{transition:none}
-@media(prefers-reduced-motion:reduce){.nav-ink-ring path{transition:none}}
+/* Active section is quiet contrast only; rings are transient interactions. */
+.site-nav :is(.work-nav-link,.about-nav-link){opacity:.7;transition:opacity 160ms ease}
+.site-nav :is(.work-nav-link,.about-nav-link):is([aria-current="page"],:hover,:focus-visible){opacity:1}
+.site-nav :is(.work-nav-link,.about-nav-link):is(:hover,:focus-visible)>.nav-ink-ring path{stroke-dashoffset:0}
+.site-nav:has(:is(.work-nav-link,.about-nav-link):hover) :is(.work-nav-link,.about-nav-link):not(:hover)>.nav-ink-ring path{stroke-dashoffset:100}
+@media(prefers-reduced-motion:reduce){.nav-ink-ring path,.site-nav :is(.work-nav-link,.about-nav-link){transition:none}}
 
 .site-nav .about-nav-link>.nav-ink-ring{transform:translateY(-50%) rotate(2deg)}
