@@ -25,6 +25,7 @@ function element(name,attrs){
  return node;
 }
 export function attachPencilLinks(root=document){
+ const hoverCapable=matchMedia('(hover: hover) and (pointer: fine) and (not (any-pointer: coarse))');
  const targets=[...root.querySelectorAll(LINK_TARGETS)];
  targets.forEach((target,i)=>{
   if(target.querySelector('.pencil-link-ring'))return;
@@ -60,8 +61,9 @@ export function attachPencilLinks(root=document){
   // Rotate through the distinct strokes on subsequent deliberate visits,
   // never swap a path while its previous stroke is still undrawing.
   const hoverTarget=target.closest('.case-scene-link')||target;
-  hoverTarget.addEventListener('pointerleave',()=>{lastLeave=performance.now();});
-  hoverTarget.addEventListener('pointerenter',()=>{
+  hoverTarget.addEventListener('pointerleave',event=>{if(hoverCapable.matches&&event.pointerType!=='touch')lastLeave=performance.now();});
+  hoverTarget.addEventListener('pointerenter',event=>{
+   if(!hoverCapable.matches||event.pointerType==='touch')return;
    if(performance.now()-lastLeave>320){variant=(variant+1)%RINGS.length;noise.setAttribute('seed',String(5+i*7+variant*13));apply();}
   });
  });

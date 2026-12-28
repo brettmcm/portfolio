@@ -8,7 +8,7 @@
 *::-webkit-scrollbar { width:8px; height:8px; }
 *::-webkit-scrollbar-track { background:var(--canvas); }
 *::-webkit-scrollbar-thumb { border:2px solid var(--canvas); border-radius:999px; background:var(--scrollbar); }
-*::-webkit-scrollbar-thumb:hover { background:var(--scrollbar-hover); }
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){*::-webkit-scrollbar-thumb:hover { background:var(--scrollbar-hover); }}
 html { overflow-x:clip; scrollbar-width:none; scroll-behavior:smooth; }
 html::-webkit-scrollbar { display:none; }
 body { margin:0; overflow-x:clip; background:var(--canvas); }
@@ -25,9 +25,9 @@ nav,footer { display:flex; align-items:center; justify-content:space-between; ga
 .private { display:flex; align-items:center; gap:8px; color:var(--tertiary); }
 .proposal-actions { display:flex; align-items:center; gap:18px; }
 .private a { text-decoration:underline; text-decoration-color:transparent; text-underline-offset:3px; transition:text-decoration-color 160ms ease; }
-.private a:hover,.private a:focus-visible { text-decoration-color:currentColor; }
+.private a:focus-visible { text-decoration-color:currentColor; }@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.private a:hover { text-decoration-color:currentColor; }}
 .pdf-button { display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:0 11px; border:1px solid var(--line); border-radius:5px; background:transparent; color:var(--ink); font:500 11px/1 "Departure Mono","SFMono-Regular",Consolas,monospace; text-decoration:none; cursor:pointer; transition:border-color 160ms ease,color 160ms ease; }
-.pdf-button:hover { border-color:var(--tertiary); color:var(--interaction); }
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.pdf-button:hover { border-color:var(--tertiary); color:var(--interaction); }}
 .pdf-button:focus-visible { outline:2px solid var(--interaction); outline-offset:3px; }
 .hero > nav .proposal-actions { gap:8px; flex-shrink:0; }
 .signal-button { gap:9px; min-height:36px; padding:0 14px; border-radius:6px; font-family:inherit; font-size:13px; font-weight:500; line-height:1; }
@@ -81,7 +81,7 @@ li::before { content:""; position:absolute; top:.58em; left:0; width:3px; height
 .talk-copy>.talk-format { margin-top:7px; color:var(--tertiary); font:11px/1.5 "Departure Mono",monospace; }
 .talk-link { color:inherit; text-decoration:none; }
 .talk-link-arrow { display:inline-block; margin-left:4px; color:var(--tertiary); font-weight:400; }
-.talk-link:hover { color:var(--interaction); }
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.talk-link:hover { color:var(--interaction); }}
 .talk-link:focus-visible { outline:2px solid var(--interaction); outline-offset:4px; }
 @media(width<=760px) { .talks-list{gap:36px}.talk{grid-template-columns:1fr;gap:10px} }
 .fee { padding-bottom:72px; }
@@ -108,7 +108,7 @@ li::before { content:""; position:absolute; top:.58em; left:0; width:3px; height
 .contact-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:32px; }
 .contact .section-heading { margin:0; }
 .contact-button { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 14px; border:0; border-radius:6px; background:var(--interaction); color:var(--canvas); font-size:13px; font-weight:500; line-height:1; text-decoration:none; transition:opacity 160ms ease; }
-.contact-button:hover { opacity:.82; }
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.contact-button:hover { opacity:.82; }}
 .contact-button:focus-visible { outline:2px solid var(--interaction); outline-offset:3px; }
 footer { padding-top:28px; padding-bottom:28px; color:var(--tertiary); }
 footer .wordmark { color:var(--muted); font-size:13px; }
@@ -136,14 +136,14 @@ footer .wordmark { color:var(--muted); font-size:13px; }
   .contents-mark{display:block;width:var(--mark-width,6px);height:2px;background:currentColor;transform-origin:left center;transition:width 80ms linear,color 180ms ease}
   .contents-label{position:absolute;left:32px;padding:3px 5px;border-radius:4px;background:var(--canvas);color:var(--ink);font-size:12px;line-height:1.3;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity 140ms ease}
   .contents-nav a[aria-current="location"]{color:var(--interaction)}
-  .contents-nav a:hover,.contents-nav a:focus-visible{color:var(--ink);outline:none}.contents-nav a:hover .contents-label,.contents-nav a:focus-visible .contents-label{opacity:1}
+  .contents-nav a:focus-visible{color:var(--ink);outline:none}.contents-nav a:focus-visible .contents-label{opacity:1}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.contents-nav a:hover{color:var(--ink);outline:none}.contents-nav a:hover .contents-label{opacity:1}}
   @media(width>=1360px) and (height>=600px){.contents-nav{display:grid}}@media(prefers-reduced-motion:reduce){.contents-mark,.contents-label{transition:none}}
 
 .gallery-controls{display:flex;gap:8px;margin-top:12px}.gallery-controls .pdf-button{min-width:36px}.gallery-count{align-self:center;margin-right:auto;color:var(--tertiary);font:11px "Departure Mono",monospace}.proposal-gallery:focus-visible{outline:1px solid var(--muted);outline-offset:4px}.skip-link{position:fixed;top:-80px;left:20px;z-index:30;background:var(--canvas);padding:12px}.skip-link:focus{top:12px}@media print{.gallery-controls,.proposal-scrollbar,.skip-link{display:none!important}}
 .pdf-button:disabled{opacity:.35;cursor:default}
 .experience-heading{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
 .text-button{padding:0;border:0;background:none;color:var(--muted);font:400 11px/1.5 "Departure Mono",monospace;cursor:pointer;white-space:nowrap}
-.text-button:hover{color:var(--interaction)}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.text-button:hover{color:var(--interaction)}}
 .text-button:focus-visible,.work-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 .work-tabs{display:flex;justify-content:flex-start;gap:24px;border-bottom:1px solid var(--line);margin:-12px 0 28px}
 .work-tabs button{position:relative;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:0 0 12px;background:none;color:var(--tertiary);font:400 12px/1.5 "Departure Mono",monospace;cursor:pointer}
@@ -185,9 +185,9 @@ video.proposal-gallery-media{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#experience-panel[open]::backdrop,#experience-panel[open].is-closing::backdrop{animation:none}}
 /* Invert against the actual page pixels, including full-bleed media. */
 .contents-nav{mix-blend-mode:difference}
-.contents-nav a,.contents-nav a[aria-current="location"],.contents-nav a:hover,.contents-nav a:focus-visible{color:#fff}
+.contents-nav a,.contents-nav a[aria-current="location"],.contents-nav a:focus-visible{color:#fff}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.contents-nav a:hover{color:#fff}}
 .contents-mark{opacity:.45;transition:width 80ms linear,opacity 180ms ease}
-.contents-nav a[aria-current="location"] .contents-mark,.contents-nav a:hover .contents-mark,.contents-nav a:focus-visible .contents-mark{opacity:1}
+.contents-nav a[aria-current="location"] .contents-mark,.contents-nav a:focus-visible .contents-mark{opacity:1}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.contents-nav a:hover .contents-mark{opacity:1}}
 .contents-label{background:transparent;color:#fff}
 @media(prefers-reduced-motion:reduce){.contents-mark{transition:none}}
 #experience-panel{inset:16px 0 16px 16px;margin-left:auto;width:min(560px,calc(100% - 16px));height:calc(100% - 32px);max-height:calc(100% - 32px);border-radius:4px}
@@ -266,8 +266,8 @@ video.proposal-gallery-media{pointer-events:auto}
 .work-tile-caption { position:absolute; inset:auto 24px 24px; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
 .work-tile-kind { display:block; margin-bottom:0; font:10px/1.4 "Departure Mono",monospace; color:#ffffffc9; }
 .work-tile-view { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border:1px solid rgb(255 255 255 / .5); border-radius:4px; background:rgb(0 0 0 / .15); color:#fff; font-size:12px; font-weight:500; line-height:1.2; transition:background 200ms ease,border-color 200ms ease; }
-.work-tile--case:hover .work-tile-image { transform:scale(1.035); }
-.work-tile--case:is(:hover,:focus-visible) .work-tile-view { background:rgb(255 255 255 / .2); border-color:#fff; }
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.work-tile--case:hover .work-tile-image { transform:scale(1.035); }}
+.work-tile--case:focus-visible .work-tile-view { background:rgb(255 255 255 / .2); border-color:#fff; }@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.work-tile--case:hover .work-tile-view { background:rgb(255 255 255 / .2); border-color:#fff; }}
 .work-tile--case:focus-visible { outline:2px solid var(--interaction); outline-offset:5px; }
 @media(width<=1200px) { .work-grid { --work-columns:3; } }
 @media(width<=850px) { .work-grid { --work-columns:2; } }
@@ -276,7 +276,7 @@ video.proposal-gallery-media{pointer-events:auto}
 @media(prefers-color-scheme:light) {
  .work-tile--logo { background:#fafafa; }
 }
-@media(prefers-reduced-motion:reduce) { .work-tile-image,.work-tile-view { transition:none; } .work-tile--case:hover .work-tile-image { transform:none; } }
+@media(prefers-reduced-motion:reduce) { .work-tile-image,.work-tile-view { transition:none; } @media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.work-tile--case:hover .work-tile-image { transform:none; }} }
 
 /* Scroll-driven selected work. Sticky positioning preserves native page scrolling. */
 .hero-journey { --hero-height:100vh; height:var(--hero-height); position:relative; overflow-anchor:none; }
@@ -333,15 +333,15 @@ html:has(.home-page) { overflow-anchor:none; }
 
 /* Shared navigation: current and hovered labels use the accent, without an underline. */
 :is(.about-nav-link,.work-nav-link){--nav-link-pad:8px;position:relative;display:inline-flex;align-items:center;min-height:36px;padding-inline:var(--nav-link-pad);color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;white-space:nowrap}
-:is(.about-nav-link,.work-nav-link):is([aria-current="page"],[aria-current="location"],:hover){color:var(--ink)}
+:is(.about-nav-link,.work-nav-link):is([aria-current="page"],[aria-current="location"]){color:var(--ink)}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){:is(.about-nav-link,.work-nav-link):hover{color:var(--ink)}}
 :is(.about-nav-link,.work-nav-link):focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
 .about-nav-link + :is(.contact-button,.pdf-button){margin-inline-start:10px}
 @media(width<=760px){.hero>nav:has(.work-nav-link){gap:12px}.hero>nav:has(.work-nav-link) .proposal-actions{gap:6px}:is(.about-nav-link,.work-nav-link){--nav-link-pad:5px}.about-nav-link + :is(.contact-button,.pdf-button){margin-inline-start:5px}}
 
 /* Accent is reserved for text-link interactions and the current navigation marker. */
-a:not(.contact-button,.pdf-button,.case-scene-link,.work-tile):hover{color:var(--accent)}
-:is(.wordmark,.talk-link,.case-top,.index-contact,.index-text-link):hover{color:var(--accent)}
-.talk-link:hover .talk-link-arrow{color:inherit}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){a:not(.contact-button,.pdf-button,.case-scene-link,.work-tile):hover{color:var(--accent)}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){:is(.wordmark,.talk-link,.case-top,.index-contact,.index-text-link):hover{color:var(--accent)}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.talk-link:hover .talk-link-arrow{color:inherit}}
 
 /* Text CTAs: neutral at rest; the arrow follows the label color on hover. */
 :is(.case-scene-more,.index-text-link)::after {
@@ -372,20 +372,20 @@ a:not(.contact-button,.pdf-button,.case-scene-link,.work-tile):hover{color:var(-
 /* Shared footer: same viewport gutters and Back to top link on every page. */
 footer.site-footer{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);flex-wrap:nowrap;gap:24px}
 .site-footer .case-top{font-size:11px;color:var(--muted);text-decoration:none;white-space:nowrap}
-.site-footer .case-top:hover{color:var(--accent)}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.site-footer .case-top:hover{color:var(--accent)}}
 .site-footer .case-top:focus-visible{outline:2px solid var(--interaction);outline-offset:3px}
 @media print{footer.site-footer .case-top{display:none}}
 
 /* A quick, hand-drawn ring rather than an active text color. */
-.hero > nav.site-nav :is(.work-nav-link,.about-nav-link):hover{color:var(--ink)}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.hero > nav.site-nav :is(.work-nav-link,.about-nav-link):hover{color:var(--ink)}}
 .nav-ink-ring{position:absolute;left:-3px;right:-3px;top:50%;width:calc(100% + 6px);height:29px;transform:translateY(-50%) rotate(-3deg);pointer-events:none;overflow:visible;color:var(--interaction)}
 .nav-ink-ring path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.92;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1)}
 /* Active section is quiet contrast only; rings are transient interactions. */
 .site-nav :is(.work-nav-link,.about-nav-link){opacity:.7;transition:opacity 160ms ease}
-.site-nav :is(.work-nav-link,.about-nav-link):is([aria-current="page"],:hover,:focus-visible){opacity:1}
-.site-nav :is(.work-nav-link,.about-nav-link):is(:hover,:focus-visible)>.nav-ink-ring path{stroke-dashoffset:0}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.site-nav :is(.work-nav-link,.about-nav-link):hover>.nav-ink-ring path{transition-delay:110ms}}
-.site-nav:has(:is(.work-nav-link,.about-nav-link):hover) :is(.work-nav-link,.about-nav-link):not(:hover)>.nav-ink-ring path{stroke-dashoffset:100}
+.site-nav :is(.work-nav-link,.about-nav-link):is([aria-current="page"],:focus-visible){opacity:1}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.site-nav :is(.work-nav-link,.about-nav-link):hover{opacity:1}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.site-nav :is(.work-nav-link,.about-nav-link):is(:hover,:focus-visible)>.nav-ink-ring path{stroke-dashoffset:0}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) and (prefers-reduced-motion:no-preference){.site-nav :is(.work-nav-link,.about-nav-link):hover>.nav-ink-ring path{transition-delay:110ms}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.site-nav:has(:is(.work-nav-link,.about-nav-link):hover) :is(.work-nav-link,.about-nav-link):not(:hover)>.nav-ink-ring path{stroke-dashoffset:100}}
 @media(prefers-reduced-motion:reduce){.nav-ink-ring path,.site-nav :is(.work-nav-link,.about-nav-link){transition:none}}
 
 .site-nav .about-nav-link>.nav-ink-ring{transform:translateY(-50%) rotate(2deg)}
@@ -400,7 +400,7 @@ html,body,main,#experience-panel{background-image:var(--canvas-grain);background
 .pencil-link:not(.index-contact){position:relative}
 .pencil-link-ring{position:absolute;left:-14px;top:50%;width:var(--pencil-width,0px);height:var(--pencil-height,0px);transform:translateY(-50%) rotate(var(--pencil-tilt,0deg));pointer-events:none;overflow:visible;color:var(--interaction)}
 .pencil-link-ring path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.91;visibility:hidden;stroke-dasharray:var(--pencil-length,1000) var(--pencil-length,1000);stroke-dashoffset:var(--pencil-length,1000);transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1),visibility 0s linear 230ms}
-.pencil-link:is(:hover,:focus-visible)>.pencil-link-ring.is-measured path,.case-scene-link:is(:hover,:focus-visible) .case-scene-more>.pencil-link-ring.is-measured path{visibility:visible;stroke-dashoffset:0;transition-delay:0s,0s}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.pencil-link:hover>.pencil-link-ring.is-measured path,.case-scene-link:hover .case-scene-more>.pencil-link-ring.is-measured path{transition-delay:110ms,0s}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.pencil-link:is(:hover,:focus-visible)>.pencil-link-ring.is-measured path,.case-scene-link:is(:hover,:focus-visible) .case-scene-more>.pencil-link-ring.is-measured path{visibility:visible;stroke-dashoffset:0;transition-delay:0s,0s}}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) and (prefers-reduced-motion:no-preference){.pencil-link:hover>.pencil-link-ring.is-measured path,.case-scene-link:hover .case-scene-more>.pencil-link-ring.is-measured path{transition-delay:110ms,0s}}
 @media(prefers-reduced-motion:reduce){.pencil-link-ring path{transition:none}}
 @media print{.pencil-link-ring{display:none}}

@@ -19,7 +19,7 @@ export function startAboutPhotoMotion(strip){
  const track=strip.querySelector('.about-photo-strip-track');
  const group=track?.querySelector('.about-photo-strip-group');
  if(!track||!group)return;
- const desktop=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+ const desktop=matchMedia('(hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)');
  let running=false,visible=true,hovered=false,entryEnd=0,frame=0,last=0,width=0,phase=0;
  let rate=1,from=1,to=1,started=0,duration=0;
  const setRate=(target,ms,now=performance.now())=>{

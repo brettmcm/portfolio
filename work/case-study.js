@@ -23,6 +23,7 @@ addEventListener('resize', update);
 new ResizeObserver(update).observe(document.body);
 update();
 let pointer = null, pointerFrame;
+const hoverCapable = matchMedia('(hover: hover) and (pointer: fine) and (not (any-pointer: coarse))');
 function updateOutline() {
   pointerFrame = null;
   links.forEach(link => {
@@ -31,7 +32,7 @@ function updateOutline() {
     link.style.setProperty('--mark-scale', String(1 + 3 * Math.exp(-distance * distance / 2)));
   });
 }
-addEventListener('pointermove', event => { pointer = { x: event.clientX, y: event.clientY }; if (!pointerFrame) pointerFrame = requestAnimationFrame(updateOutline); }, { passive: true });
+addEventListener('pointermove', event => { if (!hoverCapable.matches || event.pointerType === 'touch') return; pointer = { x: event.clientX, y: event.clientY }; if (!pointerFrame) pointerFrame = requestAnimationFrame(updateOutline); }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { pointer = null; if (!pointerFrame) pointerFrame = requestAnimationFrame(updateOutline); });
 // Cycle grouped reference imagery in a single, stable container.
 document.querySelectorAll('[data-image-cycle]').forEach(cycle => {

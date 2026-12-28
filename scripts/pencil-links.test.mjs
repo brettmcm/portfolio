@@ -10,7 +10,7 @@ test('pencil hover variants are distinct and target text-only affordances',()=>{
  assert.match(LINK_TARGETS,/case-top/);
  assert.match(LINK_TARGETS,/talk-link/);
  assert.doesNotMatch(LINK_TARGETS,/contact-button|wordmark|work-tile/);
- for(const page of ['index.html','about/index.html',...['canary','bloop','dusty-times','stir-sessions'].map(i=>'work/'+i+'/index.html')])assert.match(read(page),/pencil-links\.mjs\?v=2/);
+ for(const page of ['index.html','about/index.html',...['canary','bloop','dusty-times','stir-sessions'].map(i=>'work/'+i+'/index.html')])assert.match(read(page),/pencil-links\.mjs\?v=3/);
  const css=read('style.css');
  assert.match(css,/\.pencil-link-ring path\{[^}]*stroke-dashoffset:var\(--pencil-length/);
  assert.match(css,/\.pencil-link:is\(:hover,:focus-visible\)>.pencil-link-ring\.is-measured path/);

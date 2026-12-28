@@ -2,7 +2,7 @@
 // CSS tracks loop without layout writes, and users can pause it.
 const aboutPhotoStrip=document.querySelector('[data-about-photo-strip]');
 if(aboutPhotoStrip){
- import('/scripts/about-photo-motion.mjs?v=3').then(({startAboutPhotoMotion})=>startAboutPhotoMotion(aboutPhotoStrip)).catch(error=>console.warn('About photo strip:',error));
+ import('/scripts/about-photo-motion.mjs?v=4').then(({startAboutPhotoMotion})=>startAboutPhotoMotion(aboutPhotoStrip)).catch(error=>console.warn('About photo strip:',error));
  if(typeof IntersectionObserver!=='undefined'){
   new IntersectionObserver(([entry])=>aboutPhotoStrip.classList.toggle('is-offscreen',!entry.isIntersecting)).observe(aboutPhotoStrip);
  }
@@ -15,7 +15,7 @@ let frame;
 function update(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{let current=sections[0];sections.forEach(s=>{if(s&&s.getBoundingClientRect().top<=innerHeight*.34)current=s});const root=document.documentElement;if(sections.length&&root.scrollHeight>root.clientHeight&&root.scrollTop+root.clientHeight>=root.scrollHeight-3)current=sections[sections.length-1];if(current)links.forEach(a=>a.hash===`#${current.id}`?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));if(!thumb)return;const r=document.documentElement,track=r.clientHeight-8,range=r.scrollHeight-r.clientHeight,h=Math.max(24,track*r.clientHeight/r.scrollHeight);thumb.style.height=`${h}px`;thumb.style.transform=`translateY(${range>0?(track-h)*r.scrollTop/range:0}px)`;thumb.style.opacity=range>0?'1':'0';});}
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);new ResizeObserver(update).observe(document.body);update();
 let outlinePointer=null,outlineFrame=0;
-const outlineVisible=matchMedia('(min-width: 1360px) and (min-height: 600px)');
+const outlineVisible=matchMedia('(min-width: 1360px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse))');
 function updateOutline(){
  outlineFrame=0;
  links.forEach(a=>{
@@ -25,7 +25,7 @@ function updateOutline(){
   a.querySelector('.contents-mark').style.setProperty('--mark-scale',String(1+3*influence));
  });
 }
-addEventListener('pointermove',e=>{if(!links.length||!outlineVisible.matches)return;outlinePointer={x:e.clientX,y:e.clientY};if(!outlineFrame)outlineFrame=requestAnimationFrame(updateOutline)},{passive:true});
+addEventListener('pointermove',e=>{if(!links.length||!outlineVisible.matches||e.pointerType==='touch')return;outlinePointer={x:e.clientX,y:e.clientY};if(!outlineFrame)outlineFrame=requestAnimationFrame(updateOutline)},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{outlinePointer=null;if(!outlineFrame)outlineFrame=requestAnimationFrame(updateOutline)});
 
 

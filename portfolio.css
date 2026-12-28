@@ -3,9 +3,9 @@
 .portfolio-nav .wordmark{display:inline-flex;gap:10px;align-items:center;justify-self:start;white-space:nowrap}
 .portfolio-nav-links{display:flex;gap:clamp(14px,2.5vw,30px);align-items:center;justify-content:center;flex-wrap:wrap}
 .portfolio-nav-links a{min-height:40px;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted)}
-.portfolio-nav-links a[aria-current],.portfolio-nav-links a:hover{color:var(--accent)}
+.portfolio-nav-links a[aria-current]{color:var(--accent)}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.portfolio-nav-links a:hover{color:var(--accent)}}
 .portfolio-nav-actions{justify-self:end;gap:8px;white-space:nowrap}
-.portfolio-nav--hero{color:#fff}.portfolio-nav--hero .portfolio-nav-links a{color:#ffffffbd}.portfolio-nav--hero .portfolio-nav-links a[aria-current],.portfolio-nav--hero .portfolio-nav-links a:hover{color:#fff}
+.portfolio-nav--hero{color:#fff}.portfolio-nav--hero .portfolio-nav-links a{color:#ffffffbd}.portfolio-nav--hero .portfolio-nav-links a[aria-current]{color:#fff}@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.portfolio-nav--hero .portfolio-nav-links a:hover{color:#fff}}
 .portfolio-page main{min-height:calc(100vh - 84px)}
 .portfolio-home-intro{padding-top:64px;padding-bottom:40px}
 .portfolio-home-work{padding-top:16px;padding-bottom:96px}
@@ -32,11 +32,11 @@
 .index-filters button:nth-child(2){--pill-order:1}.index-filters button:nth-child(3){--pill-order:2}.index-filters button:nth-child(4){--pill-order:3}.index-filters button:nth-child(5){--pill-order:4}
 .index-controls.is-pinned .index-filters button{transform:translateX(0);transition-delay:calc(var(--pill-order) * 26ms)}
 .index-filters button[aria-pressed="true"]{color:var(--canvas);background:color-mix(in srgb,var(--interaction) 80%,transparent)}
-.index-filters button[aria-pressed="false"]:hover{color:var(--interaction)}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-filters button[aria-pressed="false"]:hover{color:var(--interaction)}}
 .index-contact{position:absolute;right:var(--index-gutter);display:inline-flex;align-items:center;min-height:36px;color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 180ms;white-space:nowrap}
 .index-controls.is-pinned .index-contact{visibility:visible;opacity:1;pointer-events:auto;transition-delay:140ms,0ms}
 .index-controls.is-pinned .index-filters{margin-right:calc(var(--index-contact-space,64px) - 6px)}
-.index-contact:hover{color:var(--accent);text-decoration:none}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-contact:hover{color:var(--accent);text-decoration:none}}
 .index-contact:focus-visible{outline:2px solid var(--interaction);outline-offset:2px}
 
 
@@ -116,7 +116,7 @@
 .case-scene-title{font-weight:600;margin-inline-end:.16em}
 .case-scene-description{font-weight:300}
 .case-scene-more{display:flex;align-items:center;width:fit-content;margin-top:12px;font:400 14px/1.4 Switzer,sans-serif;letter-spacing:0;color:var(--muted);text-decoration:none}
-.case-scene-link:hover .case-scene-more{color:var(--accent)}
+@media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.case-scene-link:hover .case-scene-more{color:var(--accent)}}
 .case-scene-link:focus-visible{outline:1px solid var(--interaction);outline-offset:8px}
 .case-deck-outro{background:var(--canvas)}
 @media(max-width:760px){
@@ -197,6 +197,7 @@
 @media(max-width:760px){.about-photo-strip{--photo-height:24vh;--photo-height:24svh}}
 .about-photo-strip-viewport{overflow:hidden;border-radius:4px}
 .about-photo-strip-track{display:flex;width:max-content;animation:about-photos-scroll 106s linear infinite;will-change:transform}
+@media(hover:none), (pointer:coarse), (any-pointer:coarse){.about-photo-strip-track{animation-duration:53s}}
 .about-photo-strip-group{display:flex;gap:var(--photo-gap);padding-inline-end:var(--photo-gap);flex:none}
 .about-photo-strip-group img{display:block;width:var(--photo-size);height:var(--photo-height);aspect-ratio:5/4;flex:none;object-fit:cover;border-radius:4px;background:var(--surface)}
 @keyframes about-photos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
