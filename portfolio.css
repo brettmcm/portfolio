@@ -208,3 +208,6 @@
 }
 /* Desktop pointer control takes over the same track without changing its dimensions. */
 .about-photo-strip-track.has-pointer-motion{animation:none}
+
+/* Match the opaque or translucent portfolio canvas surfaces to the page grain. */
+.index-only-page .index-only-hero,.case-deck-outro,.index-controls.is-pinned{background-image:var(--canvas-grain);background-repeat:repeat;background-size:160px 160px}

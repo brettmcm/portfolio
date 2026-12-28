@@ -389,3 +389,9 @@ footer.site-footer{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);f
 @media(prefers-reduced-motion:reduce){.nav-ink-ring path,.site-nav :is(.work-nav-link,.about-nav-link){transition:none}}
 
 .site-nav .about-nav-link>.nav-ink-ring{transform:translateY(-50%) rotate(2deg)}
+
+/* A stationary, fine-grained canvas texture. No animated overlay over imagery. */
+:root{--canvas-grain:url('/images/canvas-grain-dark.svg')}
+@media(prefers-color-scheme:light){:root{--canvas-grain:url('/images/canvas-grain-light.svg')}}
+html,body,main,#experience-panel{background-image:var(--canvas-grain);background-repeat:repeat;background-size:160px 160px}
+@media print{:root{--canvas-grain:none}}
