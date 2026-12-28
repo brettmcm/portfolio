@@ -398,9 +398,9 @@ html,body,main,#experience-panel{background-image:var(--canvas-grain);background
 
 /* Text-only links borrow the pencil effect; each gets a different path and texture. */
 .pencil-link:not(.index-contact){position:relative}
-.pencil-link-ring{position:absolute;left:-7px;top:50%;width:calc(100% + 14px);height:max(25px,1.65em);transform:translateY(-50%) rotate(var(--pencil-tilt,0deg));pointer-events:none;overflow:visible;color:var(--interaction)}
-.pencil-link-ring path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.91;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1)}
-.pencil-link:is(:hover,:focus-visible)>.pencil-link-ring path,.case-scene-link:is(:hover,:focus-visible) .case-scene-more>.pencil-link-ring path{stroke-dashoffset:0}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.pencil-link:hover>.pencil-link-ring path,.case-scene-link:hover .case-scene-more>.pencil-link-ring path{transition-delay:110ms}}
+.pencil-link-ring{position:absolute;left:-14px;top:50%;width:var(--pencil-width,0px);height:var(--pencil-height,0px);transform:translateY(-50%) rotate(var(--pencil-tilt,0deg));pointer-events:none;overflow:visible;color:var(--interaction)}
+.pencil-link-ring path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.91;visibility:hidden;stroke-dasharray:var(--pencil-length,1000) var(--pencil-length,1000);stroke-dashoffset:var(--pencil-length,1000);transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1),visibility 0s linear 230ms}
+.pencil-link:is(:hover,:focus-visible)>.pencil-link-ring.is-measured path,.case-scene-link:is(:hover,:focus-visible) .case-scene-more>.pencil-link-ring.is-measured path{visibility:visible;stroke-dashoffset:0;transition-delay:0s,0s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pencil-link:hover>.pencil-link-ring.is-measured path,.case-scene-link:hover .case-scene-more>.pencil-link-ring.is-measured path{transition-delay:110ms,0s}}
 @media(prefers-reduced-motion:reduce){.pencil-link-ring path{transition:none}}
 @media print{.pencil-link-ring{display:none}}
