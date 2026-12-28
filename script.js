@@ -2,6 +2,7 @@
 // CSS tracks loop without layout writes, and users can pause it.
 const aboutPhotoStrip=document.querySelector('[data-about-photo-strip]');
 if(aboutPhotoStrip){
+ import('/scripts/about-photo-motion.mjs?v=1').then(({startAboutPhotoMotion})=>startAboutPhotoMotion(aboutPhotoStrip)).catch(error=>console.warn('About photo strip:',error));
  if(typeof IntersectionObserver!=='undefined'){
   new IntersectionObserver(([entry])=>aboutPhotoStrip.classList.toggle('is-offscreen',!entry.isIntersecting)).observe(aboutPhotoStrip);
  }

@@ -206,3 +206,5 @@
  .about-photo-strip-group+.about-photo-strip-group{display:none}
  .about-photo-strip-viewport{overflow-x:auto}
 }
+/* Desktop pointer control takes over the same track without changing its dimensions. */
+.about-photo-strip-track.has-pointer-motion{animation:none}
