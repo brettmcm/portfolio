@@ -82,6 +82,10 @@ def records(root):
         if record['id'] not in seen:
             photos.append(record)
             seen.add(record['id'])
+    # Shuffle deterministically by the selected content, not filenames.
+    # A new set of pictures produces a new order; identical sets stay stable.
+    seed=hashlib.sha256(('about-order-v1:' + ':'.join(sorted(seen))).encode()).digest()
+    photos.sort(key=lambda item: hashlib.sha256(seed+item['id'].encode()).digest())
     return photos
 
 def atomic_write(path, content):

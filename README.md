@@ -65,7 +65,7 @@ The On the page section uses a full-viewport sticky spread viewer. Native scroll
 The image before Outcome is now a second full-viewport scroll section using the original desert racing photograph. Three vertically stacked SVG dot groups reveal 8 Years, 58 Features, and 845 Pages in sequence. Completed groups remain visible, with pauses between milestones and before release. The content aligns to the same 900px text container. `work/impact-progress.mjs` defines the three phases; reduced motion and no-JavaScript views show the complete diagram. Verify phase boundaries with `node --test work/impact-progress.test.mjs`.
 
 ### About photo strip
-Drop the chosen original JPG, PNG, WebP, TIFF or HEIC photos into `images/about/` in your portfolio working copy. File names sort naturally (prefix 01, 02, etc. to set order). Original files in this folder are ignored by Git. Use Python with Pillow:
+Drop the chosen original JPG, PNG, WebP, TIFF or HEIC photos into `images/about/` in your portfolio working copy. The selection is shuffled by content; changing filenames alone does not reorder it. Original files in this folder are ignored by Git. Use Python with Pillow:
 `
 python3 scripts/update-about-photos.py
 `
