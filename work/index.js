@@ -5,9 +5,10 @@ const buttons=[...document.querySelectorAll('[data-filter]')];
 const items=[...grid.querySelectorAll('.index-item')];
 const controls=document.querySelector('.index-controls');
 let pinFrame=0;
+const stickyInset=()=>parseFloat(getComputedStyle(controls).top)||0;
 function pinStart(){
   const gap=parseFloat(getComputedStyle(controls).marginBottom)||0;
-  return window.scrollY+grid.getBoundingClientRect().top-controls.getBoundingClientRect().height-gap;
+  return window.scrollY+grid.getBoundingClientRect().top-controls.getBoundingClientRect().height-gap-stickyInset();
 }
 function isPinned(){
   // The natural pin boundary is independent of sticky positioning and
@@ -42,7 +43,7 @@ grid.classList.add('is-masonry');
 
 function updateColumnScroll(override=null){
   const rect=grid.getBoundingClientRect();
-  const inset=controls.offsetHeight+(parseFloat(getComputedStyle(controls).marginBottom)||0);
+  const inset=stickyInset()+controls.offsetHeight+(parseFloat(getComputedStyle(controls).marginBottom)||0);
   columnProgress=singleColumn?0:reduce.matches?1:(override??columnScrollProgress(rect.top,rect.height,window.innerHeight,inset));
   if(columnProgress!==lastWrittenColumnProgress){grid.style.setProperty('--column-progress',columnProgress);lastWrittenColumnProgress=columnProgress;}
 }
@@ -220,7 +221,7 @@ function toggleView(item){
   // Recalculate the anchor after scroll-dependent column movement.
   for(let attempt=0;attempt<3;attempt++){
     const target=item.getBoundingClientRect();
-    const offset=Math.max(controls.offsetHeight+8,(window.innerHeight-target.height)/2);
+    const offset=Math.max(stickyInset()+controls.offsetHeight+8,(window.innerHeight-target.height)/2);
     window.scrollTo({top:Math.max(0,window.scrollY+target.top-offset),behavior:'instant'});
     updateColumnScroll();
   }

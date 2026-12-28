@@ -25,7 +25,7 @@
 .work-index{--index-radius:4px;--index-gutter:clamp(20px,3vw,44px);--index-indent:max(0px,calc((100vw - 900px)/2));max-width:none;padding-top:48px;padding-bottom:96px}
 .index-intro{margin-inline:var(--index-indent);margin-bottom:24px}
 .index-page-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.index-controls{display:flex;align-items:center;position:sticky;top:0;z-index:5;background:transparent;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);padding-block:8px;padding-inline:var(--index-gutter);margin-inline:calc(0px - var(--index-gutter));margin-bottom:8px;transition:background-color 250ms ease,backdrop-filter 250ms ease}
+.index-controls{display:flex;align-items:center;position:sticky;top:var(--floating-inset);z-index:5;background:transparent;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);padding-block:8px;padding-inline:var(--floating-inset);margin-inline:calc(0px - var(--floating-inset));margin-bottom:8px;border-radius:12px;transition:background-color 250ms ease,backdrop-filter 250ms ease}
 .index-controls.is-pinned{background:color-mix(in srgb,var(--canvas) 65%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .index-filters{display:flex;flex:1;min-width:0;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px;margin-inline:-6px}.index-filters::-webkit-scrollbar{display:none}
 .index-filters button{cursor:pointer;background:transparent;border:0;color:var(--muted);font:500 13px Switzer,sans-serif;flex:0 0 auto;min-width:44px;min-height:30px;padding:4px 10px;border-radius:var(--index-radius);white-space:nowrap;--pill-order:0;transform:translateX(var(--index-indent));transition:transform 420ms cubic-bezier(.2,.74,.2,1);transition-delay:calc((4 - var(--pill-order)) * 26ms)}
@@ -33,7 +33,7 @@
 .index-controls.is-pinned .index-filters button{transform:translateX(0);transition-delay:calc(var(--pill-order) * 26ms)}
 .index-filters button[aria-pressed="true"]{color:var(--canvas);background:color-mix(in srgb,var(--interaction) 80%,transparent)}
 @media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-filters button[aria-pressed="false"]:hover{color:var(--interaction)}}
-.index-contact{position:absolute;right:var(--index-gutter);display:inline-flex;align-items:center;min-height:36px;color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 180ms;white-space:nowrap}
+.index-contact{position:absolute;right:var(--floating-inset);display:inline-flex;align-items:center;min-height:36px;color:var(--ink);font:500 13px Switzer,sans-serif;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 180ms;white-space:nowrap}
 .index-controls.is-pinned .index-contact{visibility:visible;opacity:1;pointer-events:auto;transition-delay:140ms,0ms}
 .index-controls.is-pinned .index-filters{margin-right:calc(var(--index-contact-space,64px) - 6px)}
 @media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-contact:hover{color:var(--accent);text-decoration:none}}
@@ -47,7 +47,7 @@
 .index-item:not(.is-leaving){z-index:1}
 .index-item{min-width:0;margin:0}
 .index-item[hidden]{display:none}
-.index-media{display:grid;place-items:center;width:100%;padding:0;border:0;border-radius:var(--index-radius);background:var(--surface);overflow:hidden;aspect-ratio:var(--tile-ratio,4/3);cursor:zoom-in;scroll-margin-top:64px}
+.index-media{display:grid;place-items:center;width:100%;padding:0;border:0;border-radius:var(--index-radius);background:var(--surface);overflow:hidden;aspect-ratio:var(--tile-ratio,4/3);cursor:zoom-in;scroll-margin-top:calc(64px + var(--floating-inset))}
 .index-media video,.index-media img{width:100%;height:100%;object-fit:contain;display:block}
 .index-media.index-square-crop{position:relative}.index-media.index-square-crop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .index-media picture{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
