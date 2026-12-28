@@ -6,8 +6,9 @@ export const MAX_SPEED=4;
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 export const wrapPhase=phase=>((phase%1)+1)%1;
 export function pointerRate(x,left,width){
- if(width<=0)return 0;
- return clamp(2*(x-left)/width-1,-1,1)*MAX_SPEED;
+ if(width<=0)return 1;
+ const position=clamp((x-left)/width,0,1);
+ return position<=.5 ? -MAX_SPEED+position*2*(MAX_SPEED+1) : 1+(position-.5)*2*(MAX_SPEED-1);
 }
 export function interpolateRate(from,to,elapsed,duration=HOVER_TRANSITION){
  if(duration<=0)return to;
