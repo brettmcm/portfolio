@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pointerRate,interpolateRate,wrapPhase,BASE_DURATION,HOVER_TRANSITION,MAX_SPEED} from './about-photo-motion.mjs';
-test('the pointer center stops motion, left reverses, right accelerates, and both edges cap at 2x',()=>{
- assert.equal(MAX_SPEED,2);
+test('the pointer center stops motion, left reverses, right accelerates, and both edges cap at 4x',()=>{
+ assert.equal(MAX_SPEED,4);
  assert.equal(BASE_DURATION,106000);
- assert.equal(pointerRate(50,50,400),-2);
+ assert.equal(pointerRate(50,50,400),-4);
  assert.equal(pointerRate(250,50,400),0);
- assert.equal(pointerRate(450,50,400),2);
- assert.equal(pointerRate(150,50,400),-1);
- assert.equal(pointerRate(350,50,400),1);
- assert.equal(pointerRate(800,50,400),2);
+ assert.equal(pointerRate(450,50,400),4);
+ assert.equal(pointerRate(150,50,400),-2);
+ assert.equal(pointerRate(350,50,400),2);
+ assert.equal(pointerRate(800,50,400),4);
 });
 test('enter and leave ease from their current speed to target over exactly one second',()=>{
  assert.equal(HOVER_TRANSITION,1000);

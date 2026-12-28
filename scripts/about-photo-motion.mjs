@@ -2,7 +2,7 @@
 // the compositor-only CSS marquee or a static strip, respectively.
 export const BASE_DURATION=106000;
 export const HOVER_TRANSITION=1000;
-export const MAX_SPEED=2;
+export const MAX_SPEED=4;
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 export const wrapPhase=phase=>((phase%1)+1)%1;
 export function pointerRate(x,left,width){
