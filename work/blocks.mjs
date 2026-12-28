@@ -40,7 +40,7 @@ ${renderSeoMetadata({ title: `${project.seoTitle} — Brett McMillin`, descripti
 <noscript><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3"></noscript>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
-<link rel="stylesheet" href="/style.css?v=canvas-grain-1"><link rel="stylesheet" href="/work/case-study.css?v=29"><script type="module" src="/work/case-study.js?v=17"></script></head>
+<link rel="stylesheet" href="/style.css?v=pencil-links-1"><link rel="stylesheet" href="/work/case-study.css?v=29"><script type="module" src="/work/case-study.js?v=17"></script><script type="module" src="/scripts/pencil-links.mjs?v=1"></script></head>
 <body class="case-study"><a class="skip-link" href="#overview">Skip to content</a><div class="proposal-scrollbar" aria-hidden="true"><div class="proposal-scrollbar-thumb"></div></div>
 <nav class="contents-nav" aria-label="Case study contents" data-proposal-contents>${entries.map(e => `<a href="#${e.id}"><span class="contents-mark" aria-hidden="true"></span><span class="contents-label">${escape(e.label)}</span></a>`).join('')}</nav>
 <main><header class="hero" id="top">${renderHeaderNav()}<div class="case-hero-media">${image(project.hero, true)}${project.heroMark ? `<img class="case-hero-mark" src="${escape(project.heroMark)}" alt="" aria-hidden="true">` : ''}</div><div class="case-title"><h1>${project.mark ? `<img class="case-title-mark" src="${escape(project.mark)}" alt="${escape(project.title)}"${project.markWidth ? ` style="width:${Number(project.markWidth)}px"` : ''}>` : escape(project.title)}</h1><p class="client">${escape(project.discipline)}</p></div></header>

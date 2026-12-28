@@ -395,3 +395,12 @@ footer.site-footer{max-width:none;width:100%;padding:28px clamp(20px,3vw,44px);f
 @media(prefers-color-scheme:light){:root{--canvas-grain:url('/images/canvas-grain-light.svg')}}
 html,body,main,#experience-panel{background-image:var(--canvas-grain);background-repeat:repeat;background-size:160px 160px}
 @media print{:root{--canvas-grain:none}}
+
+/* Text-only links borrow the pencil effect; each gets a different path and texture. */
+.pencil-link:not(.index-contact){position:relative}
+.pencil-link-ring{position:absolute;left:-7px;top:50%;width:calc(100% + 14px);height:max(25px,1.65em);transform:translateY(-50%) rotate(var(--pencil-tilt,0deg));pointer-events:none;overflow:visible;color:var(--interaction)}
+.pencil-link-ring path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.91;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 230ms cubic-bezier(.15,.75,.24,1)}
+.pencil-link:is(:hover,:focus-visible)>.pencil-link-ring path,.case-scene-link:is(:hover,:focus-visible) .case-scene-more>.pencil-link-ring path{stroke-dashoffset:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pencil-link:hover>.pencil-link-ring path,.case-scene-link:hover .case-scene-more>.pencil-link-ring path{transition-delay:110ms}}
+@media(prefers-reduced-motion:reduce){.pencil-link-ring path{transition:none}}
+@media print{.pencil-link-ring{display:none}}
