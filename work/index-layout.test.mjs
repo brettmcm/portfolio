@@ -27,12 +27,12 @@ test('index artwork retains actual dimensions except intentional square crops',a
 test('video tiles replace project stills without removing Stance artwork',async()=>{
  const cards=JSON.parse(await readFile(new URL('./index-data.json',import.meta.url),'utf8'));
  const videos=cards.filter(c=>c.media==='video');
- assert.deepEqual(new Set(videos.map(c=>c.src)),new Set(['/images/oakley-inferno.mp4','/images/vertiv.mp4','/images/canary/provoke.mp4','/images/bloop/bloop2.mp4','/images/dusty-times/dt-hella.mp4','/videos/pattern.mp4']));
+ assert.deepEqual(new Set(videos.map(c=>c.src)),new Set(['/images/oakley-inferno.mp4','/images/vertiv.mp4','/images/canary/provoke.mp4','/images/bloop/bloop2.mp4','/images/dusty-times/dt-hella.mp4','/videos/pattern.mp4','/videos/mcm-intro.mp4','/videos/spectral-comms.mp4','/videos/awc.mp4']));
  assert.equal(cards.filter(c=>c.group==='vertiv').length,1);
  assert.equal(cards.filter(c=>c.title==='Oakley Inferno').length,1);
  assert.equal(cards.filter(c=>c.title==='Stance · Infiknit').length,2);
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- assert.equal((html.match(/data-video-src=/g)||[]).length,6);
+ assert.equal((html.match(/data-video-src=/g)||[]).length,9);
 });
 
 test('index-only hero retains the original static brand artwork',async()=>{
@@ -115,20 +115,24 @@ test('gallery composition separates logo tiles and early motion studies at commo
    const {positions}=masonryLayout(ratios.map(r=>Math.round(r*w)),count,w,gap,gap);
    const columns=Array.from({length:count},()=>[]);
    positions.forEach((pos,i)=>columns[Math.round(pos.x/(w+gap))].push(cards[i]));
-   for(const col of columns)for(let i=1;i<col.length;i++)assert.ok(!((col[i].light||col[i].src==='/images/work-index/mcm-mark-study.webp')&&(col[i-1].light||col[i-1].src==='/images/work-index/mcm-mark-study.webp')),`${count} columns: ${col[i-1].title} / ${col[i].title}`);
+   for(const col of columns)for(let i=1;i<col.length;i++)assert.ok(!((col[i].light||col[i].src==='/videos/mcm-intro.mp4')&&(col[i-1].light||col[i-1].src==='/videos/mcm-intro.mp4')),`${count} columns: ${col[i-1].title} / ${col[i].title}`);
    assert.ok(Math.abs(positions[pattern].y-positions[canary].y)>w*1.2);
  }
 });
 
-test('Motion filter includes all and only video cards; stills remain available under Graphic',async()=>{
+test('Motion filter includes all and only video cards; added clips also remain available under Graphic',async()=>{
  const cards=JSON.parse(await readFile(new URL('./index-data.json',import.meta.url),'utf8'));
  assert.equal(cards.length,102);
- assert.equal(cards.filter(c=>c.categories.includes('motion')).length,6);
+ assert.equal(cards.filter(c=>c.categories.includes('motion')).length,9);
  for(const c of cards) assert.equal(c.categories.includes('motion'),c.media==='video');
- for(const name of ['mcm-mark-study','optical-study','awc-poster-study']){
-   const item=cards.find(c=>c.src===`/images/work-index/${name}.webp`);assert.ok(item?.categories.includes('graphic'));assert.ok(!item.categories.includes('motion'));
-   const full=webpDimensions(await readFile(new URL('..'+item.src,import.meta.url)));assert.ok(full.width>=792);
+ for(const [video,poster] of [['mcm-intro','mcm-mark-study'],['spectral-comms','optical-study'],['awc','awc-poster-study']]){
+   const item=cards.find(c=>c.src===`/videos/${video}.mp4`);assert.ok(item?.categories.includes('graphic'));assert.ok(item.categories.includes('motion'));assert.equal(item.thumb,`/images/work-index/${poster}.webp`);
+   assert.ok(!cards.some(c=>c.src===item.thumb));const full=webpDimensions(await readFile(new URL('..'+item.thumb,import.meta.url)));assert.ok(full.width>=792);
  }
  const css=await readFile(new URL('../portfolio.css',import.meta.url),'utf8');
  assert.match(css,/\.index-filters button:nth-child\(6\)\{--pill-order:5\}/);assert.match(css,/\.index-filters\{[^}]*overflow-x:auto/);
+});
+
+test('mobile filters fill the available row while retaining horizontal overflow for narrow screens',async()=>{
+ const css=await readFile(new URL('../portfolio.css',import.meta.url),'utf8');assert.match(css,/\.index-filters\{gap:2px\}\.index-filters button\{flex:1 0 auto;padding-inline:5px\}/);assert.match(css,/\.index-filters button\{[^}]*min-width:44px/);
 });

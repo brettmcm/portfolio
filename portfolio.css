@@ -63,7 +63,7 @@
  .portfolio-home-work .work-grid{grid-template-columns:1fr}
  .portfolio-home-intro{padding-top:48px;padding-bottom:24px}
  .work-index{padding-top:28px}.index-grid{--index-columns:2;--index-gap-y:4px;--index-gap-x:4px}
- .index-filters{gap:2px}.index-filters button{padding-inline:5px}
+ .index-filters{gap:2px}.index-filters button{flex:1 0 auto;padding-inline:5px}
  .portfolio-footer{align-items:flex-start}.portfolio-footer-links{width:100%;gap:20px}
  .practice-overview{padding-top:36px;padding-bottom:48px}.practice-offerings,.practice-suite,.practice-partnership{padding-top:30px;padding-bottom:48px}
  .contact-page-content{padding-top:56px}

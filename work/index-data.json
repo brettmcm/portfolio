@@ -128,14 +128,16 @@
   },
   {
     "group": "graphic-exploration",
-    "title": "Optical study",
-    "type": "Graphic design",
+    "title": "Spectral Comms",
+    "type": "Motion design",
     "categories": [
-      "graphic"
+      "graphic",
+      "motion"
     ],
     "link": "",
-    "src": "/images/work-index/optical-study.webp",
-    "thumb": "/images/work-index/optical-study-thumb.webp"
+    "src": "/videos/spectral-comms.mp4",
+    "thumb": "/images/work-index/optical-study.webp",
+    "media": "video"
   },
   {
     "group": "graphic-apparel",
@@ -394,14 +396,16 @@
   },
   {
     "group": "graphic-exploration",
-    "title": "AWC · Poster study",
-    "type": "Graphic design",
+    "title": "AWC · Motion study",
+    "type": "Motion design",
     "categories": [
-      "graphic"
+      "graphic",
+      "motion"
     ],
     "link": "",
-    "src": "/images/work-index/awc-poster-study.webp",
-    "thumb": "/images/work-index/awc-poster-study-thumb.webp"
+    "src": "/videos/awc.mp4",
+    "thumb": "/images/work-index/awc-poster-study.webp",
+    "media": "video"
   },
   {
     "group": "rally",
@@ -597,15 +601,17 @@
   },
   {
     "group": "graphic-exploration",
-    "title": "MCM · Mark study",
-    "type": "Graphic design",
+    "title": "MCM · Intro",
+    "type": "Motion design",
     "categories": [
       "graphic",
-      "logos"
+      "logos",
+      "motion"
     ],
     "link": "",
-    "src": "/images/work-index/mcm-mark-study.webp",
-    "thumb": "/images/work-index/mcm-mark-study-thumb.webp"
+    "src": "/videos/mcm-intro.mp4",
+    "thumb": "/images/work-index/mcm-mark-study.webp",
+    "media": "video"
   },
   {
     "group": "dusty-times",
