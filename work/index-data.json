@@ -208,7 +208,6 @@
     "type": "Motion design",
     "categories": [
       "graphic",
-      "logos",
       "motion"
     ],
     "link": "",
@@ -272,8 +271,7 @@
     "title": "Oakley Inferno",
     "type": "Interface design",
     "categories": [
-      "interface",
-      "motion"
+      "interface"
     ],
     "link": "",
     "src": "/images/oakley-inferno.mp4",
@@ -374,8 +372,7 @@
     "type": "Brand film",
     "categories": [
       "brand",
-      "graphic",
-      "motion"
+      "graphic"
     ],
     "link": "/work/bloop/",
     "src": "/images/bloop/bloop2.mp4",
@@ -605,7 +602,6 @@
     "type": "Motion design",
     "categories": [
       "graphic",
-      "logos",
       "motion"
     ],
     "link": "",
@@ -799,8 +795,7 @@
     "categories": [
       "brand",
       "graphic",
-      "editorial",
-      "motion"
+      "editorial"
     ],
     "link": "/work/dusty-times/",
     "src": "/images/dusty-times/dt-hella.mp4",
@@ -838,8 +833,7 @@
     "title": "Vertiv · CoolLoop",
     "type": "Interface design",
     "categories": [
-      "interface",
-      "motion"
+      "interface"
     ],
     "link": "",
     "src": "/images/vertiv.mp4",

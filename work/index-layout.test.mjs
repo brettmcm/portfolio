@@ -120,11 +120,12 @@ test('gallery composition separates logo tiles and early motion studies at commo
  }
 });
 
-test('Motion filter includes all and only video cards; added clips also remain available under Graphic',async()=>{
+test('Motion filter includes only curated motion studies; Logos excludes video cards; new clips remain under Graphic',async()=>{
  const cards=JSON.parse(await readFile(new URL('./index-data.json',import.meta.url),'utf8'));
  assert.equal(cards.length,102);
- assert.equal(cards.filter(c=>c.categories.includes('motion')).length,9);
- for(const c of cards) assert.equal(c.categories.includes('motion'),c.media==='video');
+ assert.equal(cards.filter(c=>c.media==='video').length,9);
+ assert.deepEqual(cards.filter(c=>c.categories.includes('motion')).map(c=>c.title),['Canary · Provoke','Spectral Comms','MCM · Pattern study','AWC · Motion study','MCM · Intro']);
+ for(const c of cards.filter(c=>c.media==='video')) { assert.ok(!c.categories.includes('logos')); if(c.categories.includes('interface')||['bloop','dusty-times'].includes(c.group)) assert.ok(!c.categories.includes('motion')); }
  for(const [video,poster] of [['mcm-intro','mcm-mark-study'],['spectral-comms','optical-study'],['awc','awc-poster-study']]){
    const item=cards.find(c=>c.src===`/videos/${video}.mp4`);assert.ok(item?.categories.includes('graphic'));assert.ok(item.categories.includes('motion'));assert.equal(item.thumb,`/images/work-index/${poster}.webp`);
    assert.ok(!cards.some(c=>c.src===item.thumb));const full=webpDimensions(await readFile(new URL('..'+item.thumb,import.meta.url)));assert.ok(full.width>=792);
