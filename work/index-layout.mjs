@@ -13,10 +13,12 @@ export function masonryLayout(heights, columnCount, columnWidth, gapX, gapY) {
   return {positions,height,columnOffsets};
 }
 // Progress between the top of the gallery reaching the sticky controls
-// and its bottom reaching the viewport. Short galleries align statically.
-export function columnScrollProgress(gridTop,gridHeight,viewportHeight,stickyInset) {
+// and its bottom reaching the viewport. Galleries that fit beneath the sticky
+// controls stay top-aligned; longer galleries keep their eased column drift.
+export function columnScrollProgress(gridTop,gridHeight,viewportHeight,stickyInset,reducedMotion=false) {
   const travel=gridHeight-viewportHeight+stickyInset;
-  if(travel<=0)return 1;
+  if(travel<=0)return 0;
+  if(reducedMotion)return 1;
   const t=Math.max(0,Math.min(1,(stickyInset-gridTop)/travel));
   // Blend smoothstep with the linear path for gentle acceleration and deceleration.
   return .65*t+.35*t*t*(3-2*t);

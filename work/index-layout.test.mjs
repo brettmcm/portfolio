@@ -86,7 +86,18 @@ test('shorter masonry columns reach the same bottom as scroll completes',()=>{
  assert.ok(columnScrollProgress(48-1248*.75,2000,800,48)>.75);
  assert.equal(columnScrollProgress(-1200,2000,800,48),1);
  assert.equal(columnScrollProgress(-2000,2000,800,48),1);
- assert.equal(columnScrollProgress(48,500,800,48),1);
+ assert.equal(columnScrollProgress(48,500,800,48),0);
+});
+
+test('a grid that fits beneath the pinned row always top-aligns at every scroll position',()=>{
+ for(const top of [800,48,0,-500]){
+   assert.equal(columnScrollProgress(top,500,800,48),0);
+   assert.equal(columnScrollProgress(top,752,800,48),0);
+   assert.equal(columnScrollProgress(top,500,800,48,true),0);
+ }
+ assert.equal(columnScrollProgress(48,753,800,48),0);
+ assert.equal(columnScrollProgress(47,753,800,48),1);
+ assert.equal(columnScrollProgress(48,2000,800,48,true),1);
 });
 
 test('skip arrow glide eases into a gradual stop and scales to travel distance',()=>{

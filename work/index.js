@@ -1,4 +1,4 @@
-import { masonryLayout,columnScrollProgress } from './index-layout.mjs?v=column-scroll-5';
+import { masonryLayout,columnScrollProgress } from './index-layout.mjs?v=column-scroll-6';
 
 const grid=document.querySelector('.index-grid');
 const buttons=[...document.querySelectorAll('[data-filter]')];
@@ -44,7 +44,7 @@ grid.classList.add('is-masonry');
 function updateColumnScroll(override=null){
   const rect=grid.getBoundingClientRect();
   const inset=stickyInset()+controls.offsetHeight+(parseFloat(getComputedStyle(controls).marginBottom)||0);
-  columnProgress=singleColumn?0:reduce.matches?1:(override??columnScrollProgress(rect.top,rect.height,window.innerHeight,inset));
+  columnProgress=singleColumn?0:(reduce.matches?columnScrollProgress(rect.top,rect.height,window.innerHeight,inset,true):(override??columnScrollProgress(rect.top,rect.height,window.innerHeight,inset)));
   if(columnProgress!==lastWrittenColumnProgress){grid.style.setProperty('--column-progress',columnProgress);lastWrittenColumnProgress=columnProgress;}
 }
 function snapshot(){
