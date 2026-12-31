@@ -36,19 +36,6 @@
     "light": "/images/logos/dt7.svg"
   },
   {
-    "group": "graphic-exploration",
-    "title": "MCM · Pattern study",
-    "type": "Motion design",
-    "categories": [
-      "graphic",
-      "logos"
-    ],
-    "link": "",
-    "src": "/videos/pattern.mp4",
-    "thumb": "/images/work-index/mcm-pattern-poster.webp",
-    "media": "video"
-  },
-  {
     "group": "dusty-times",
     "title": "Dusty Times",
     "type": "Editorial & brand",
@@ -530,6 +517,19 @@
     "src": "/images/work-index/42a4e8ff5ab5.webp",
     "thumb": "/images/work-index/42a4e8ff5ab5-thumb.webp",
     "medium": "/images/work-index/42a4e8ff5ab5-1280.webp"
+  },
+  {
+    "group": "graphic-exploration",
+    "title": "MCM · Pattern study",
+    "type": "Motion design",
+    "categories": [
+      "graphic",
+      "logos"
+    ],
+    "link": "",
+    "src": "/videos/pattern.mp4",
+    "thumb": "/images/work-index/mcm-pattern-poster.webp",
+    "media": "video"
   },
   {
     "group": "bloop",
