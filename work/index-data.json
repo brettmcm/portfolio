@@ -55,7 +55,8 @@
     "type": "Brand film",
     "categories": [
       "brand",
-      "graphic"
+      "graphic",
+      "motion"
     ],
     "link": "/work/canary/",
     "src": "/images/canary/provoke.mp4",
@@ -126,6 +127,17 @@
     "caseSource": "/images/bloop/creative-02-Pe5mLnHJ.webp"
   },
   {
+    "group": "graphic-exploration",
+    "title": "Optical study",
+    "type": "Graphic design",
+    "categories": [
+      "graphic"
+    ],
+    "link": "",
+    "src": "/images/work-index/optical-study.webp",
+    "thumb": "/images/work-index/optical-study-thumb.webp"
+  },
+  {
     "group": "graphic-apparel",
     "title": "Illustration & apparel",
     "type": "Graphic design",
@@ -194,7 +206,8 @@
     "type": "Motion design",
     "categories": [
       "graphic",
-      "logos"
+      "logos",
+      "motion"
     ],
     "link": "",
     "src": "/videos/pattern.mp4",
@@ -257,7 +270,8 @@
     "title": "Oakley Inferno",
     "type": "Interface design",
     "categories": [
-      "interface"
+      "interface",
+      "motion"
     ],
     "link": "",
     "src": "/images/oakley-inferno.mp4",
@@ -358,7 +372,8 @@
     "type": "Brand film",
     "categories": [
       "brand",
-      "graphic"
+      "graphic",
+      "motion"
     ],
     "link": "/work/bloop/",
     "src": "/images/bloop/bloop2.mp4",
@@ -376,6 +391,17 @@
     "link": "",
     "src": "/images/logos/mcm-light.svg",
     "light": "/images/logos/mcm.svg"
+  },
+  {
+    "group": "graphic-exploration",
+    "title": "AWC · Poster study",
+    "type": "Graphic design",
+    "categories": [
+      "graphic"
+    ],
+    "link": "",
+    "src": "/images/work-index/awc-poster-study.webp",
+    "thumb": "/images/work-index/awc-poster-study-thumb.webp"
   },
   {
     "group": "rally",
@@ -570,6 +596,18 @@
     "light": "/images/logos/dt.svg"
   },
   {
+    "group": "graphic-exploration",
+    "title": "MCM · Mark study",
+    "type": "Graphic design",
+    "categories": [
+      "graphic",
+      "logos"
+    ],
+    "link": "",
+    "src": "/images/work-index/mcm-mark-study.webp",
+    "thumb": "/images/work-index/mcm-mark-study-thumb.webp"
+  },
+  {
     "group": "dusty-times",
     "title": "Dusty Times",
     "type": "Editorial & brand",
@@ -755,7 +793,8 @@
     "categories": [
       "brand",
       "graphic",
-      "editorial"
+      "editorial",
+      "motion"
     ],
     "link": "/work/dusty-times/",
     "src": "/images/dusty-times/dt-hella.mp4",
@@ -793,7 +832,8 @@
     "title": "Vertiv · CoolLoop",
     "type": "Interface design",
     "categories": [
-      "interface"
+      "interface",
+      "motion"
     ],
     "link": "",
     "src": "/images/vertiv.mp4",

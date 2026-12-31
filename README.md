@@ -2,9 +2,9 @@
 
 ## Portfolio homepage
 
-The homepage is a single scrolling composition with a curated, 12-slide animated hero, editorial Selected Work gallery, About, and a filterable 99-piece Work Index at `/#work-index`. Project artwork pairs with short descriptions and links to four case studies. Gallery media is muted and plays only while visible.
+The homepage is a single scrolling composition with a curated, 12-slide animated hero, editorial Selected Work gallery, About, and a filterable 102-piece Work Index at `/#work-index`. Project artwork pairs with short descriptions and links to four case studies. Gallery media is muted and plays only while visible.
 
-Edit `work/index-data.json`, then run `node work/build-index.mjs` to regenerate the embedded gallery. Filters: All, Graphic (including illustration), Editorial, Interface, Logos. Click an item to expand into a single scrolling column, then click to return to masonry. The Work Index uses approved fictional demo data in the productivity and finance mockups. Never publish personal or client information from live applications.
+Edit `work/index-data.json`, then run `node work/build-index.mjs` to regenerate the embedded gallery. Filters: All, Graphic (including illustration), Editorial, Interface, Motion, Logos. Click an item to expand into a single scrolling column, then click to return to masonry. The Work Index uses approved fictional demo data in the productivity and finance mockups. Never publish personal or client information from live applications.
 
 Local preview: `python3 scripts/preview.py`. Legacy `/work/`, `/practice/` and `/contact/` routes lead to the corresponding home sections. The original case-study routes and legacy About route remain available.
 

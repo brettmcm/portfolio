@@ -28,8 +28,8 @@
 .index-controls{display:flex;align-items:center;position:sticky;top:var(--floating-inset);z-index:5;background:transparent;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);padding-block:8px;padding-inline:var(--floating-inset);margin-inline:calc(0px - var(--floating-inset));margin-bottom:8px;border-radius:12px;transition:background-color 250ms ease,backdrop-filter 250ms ease}
 .index-controls.is-pinned{background:color-mix(in srgb,var(--canvas) 65%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .index-filters{display:flex;flex:1;min-width:0;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px;margin-inline:-6px}.index-filters::-webkit-scrollbar{display:none}
-.index-filters button{cursor:pointer;background:transparent;border:0;color:var(--muted);font:500 13px Switzer,sans-serif;flex:0 0 auto;min-width:44px;min-height:30px;padding:4px 10px;border-radius:var(--index-radius);white-space:nowrap;--pill-order:0;transform:translateX(var(--index-indent));transition:transform 420ms cubic-bezier(.2,.74,.2,1);transition-delay:calc((4 - var(--pill-order)) * 26ms)}
-.index-filters button:nth-child(2){--pill-order:1}.index-filters button:nth-child(3){--pill-order:2}.index-filters button:nth-child(4){--pill-order:3}.index-filters button:nth-child(5){--pill-order:4}
+.index-filters button{cursor:pointer;background:transparent;border:0;color:var(--muted);font:500 13px Switzer,sans-serif;flex:0 0 auto;min-width:44px;min-height:30px;padding:4px 10px;border-radius:var(--index-radius);white-space:nowrap;--pill-order:0;transform:translateX(var(--index-indent));transition:transform 420ms cubic-bezier(.2,.74,.2,1);transition-delay:calc((5 - var(--pill-order)) * 26ms)}
+.index-filters button:nth-child(2){--pill-order:1}.index-filters button:nth-child(3){--pill-order:2}.index-filters button:nth-child(4){--pill-order:3}.index-filters button:nth-child(5){--pill-order:4}.index-filters button:nth-child(6){--pill-order:5}
 .index-controls.is-pinned .index-filters button{transform:translateX(0);transition-delay:calc(var(--pill-order) * 26ms)}
 .index-filters button[aria-pressed="true"]{color:var(--canvas);background:color-mix(in srgb,var(--interaction) 80%,transparent)}
 @media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-filters button[aria-pressed="false"]:hover{color:var(--interaction)}}
@@ -63,12 +63,12 @@
  .portfolio-home-work .work-grid{grid-template-columns:1fr}
  .portfolio-home-intro{padding-top:48px;padding-bottom:24px}
  .work-index{padding-top:28px}.index-grid{--index-columns:2;--index-gap-y:4px;--index-gap-x:4px}
- .index-filters{gap:2px}.index-filters button{padding-inline:6px}
+ .index-filters{gap:2px}.index-filters button{padding-inline:5px}
  .portfolio-footer{align-items:flex-start}.portfolio-footer-links{width:100%;gap:20px}
  .practice-overview{padding-top:36px;padding-bottom:48px}.practice-offerings,.practice-suite,.practice-partnership{padding-top:30px;padding-bottom:48px}
  .contact-page-content{padding-top:56px}
 }
-@media(max-width:360px){.portfolio-nav,.scroll-hero>.portfolio-nav{padding-inline:14px;column-gap:8px}.portfolio-nav .wordmark{font-size:14px;gap:6px}.portfolio-nav .signal-button,.portfolio-nav .contact-button{padding-inline:8px}.portfolio-nav-links{gap:12px}.index-filters button{padding-inline:6px}}
+@media(max-width:360px){.portfolio-nav,.scroll-hero>.portfolio-nav{padding-inline:14px;column-gap:8px}.portfolio-nav .wordmark{font-size:14px;gap:6px}.portfolio-nav .signal-button,.portfolio-nav .contact-button{padding-inline:8px}.portfolio-nav-links{gap:12px}.index-filters button{padding-inline:5px}}
 
 .index-item{position:relative}.index-grid.is-masonry .index-item{position:absolute}
 /* The focused gallery is still the same scrollable index and respects filters. */

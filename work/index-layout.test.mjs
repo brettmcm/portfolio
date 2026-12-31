@@ -68,8 +68,8 @@ test('minimal portfolio presents case studies, testimonials, index, and contact;
  assert.doesNotMatch(html,/class="index-home-mark"/);
  assert.match(html,/<a class="about-nav-link" href="\/about\/">About<svg class="nav-ink-ring"/);
  assert.doesNotMatch(html,/class="pdf-button signal-button"/);
- assert.equal((html.match(/class="index-item"/g)||[]).length,99);
- assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);
+ assert.equal((html.match(/class="index-item"/g)||[]).length,102);
+ assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','motion','logos']);
 });
 
 test('shorter masonry columns reach the same bottom as scroll completes',()=>{
@@ -115,7 +115,20 @@ test('gallery composition separates logo tiles and early motion studies at commo
    const {positions}=masonryLayout(ratios.map(r=>Math.round(r*w)),count,w,gap,gap);
    const columns=Array.from({length:count},()=>[]);
    positions.forEach((pos,i)=>columns[Math.round(pos.x/(w+gap))].push(cards[i]));
-   for(const col of columns)for(let i=1;i<col.length;i++)assert.ok(!(col[i].light&&col[i-1].light),`${count} columns: ${col[i-1].title} / ${col[i].title}`);
+   for(const col of columns)for(let i=1;i<col.length;i++)assert.ok(!((col[i].light||col[i].src==='/images/work-index/mcm-mark-study.webp')&&(col[i-1].light||col[i-1].src==='/images/work-index/mcm-mark-study.webp')),`${count} columns: ${col[i-1].title} / ${col[i].title}`);
    assert.ok(Math.abs(positions[pattern].y-positions[canary].y)>w*1.2);
  }
+});
+
+test('Motion filter includes all and only video cards; stills remain available under Graphic',async()=>{
+ const cards=JSON.parse(await readFile(new URL('./index-data.json',import.meta.url),'utf8'));
+ assert.equal(cards.length,102);
+ assert.equal(cards.filter(c=>c.categories.includes('motion')).length,6);
+ for(const c of cards) assert.equal(c.categories.includes('motion'),c.media==='video');
+ for(const name of ['mcm-mark-study','optical-study','awc-poster-study']){
+   const item=cards.find(c=>c.src===`/images/work-index/${name}.webp`);assert.ok(item?.categories.includes('graphic'));assert.ok(!item.categories.includes('motion'));
+   const full=webpDimensions(await readFile(new URL('..'+item.src,import.meta.url)));assert.ok(full.width>=792);
+ }
+ const css=await readFile(new URL('../portfolio.css',import.meta.url),'utf8');
+ assert.match(css,/\.index-filters button:nth-child\(6\)\{--pill-order:5\}/);assert.match(css,/\.index-filters\{[^}]*overflow-x:auto/);
 });
