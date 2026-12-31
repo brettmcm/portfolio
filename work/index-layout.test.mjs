@@ -27,12 +27,12 @@ test('index artwork retains actual dimensions except intentional square crops',a
 test('video tiles replace project stills without removing Stance artwork',async()=>{
  const cards=JSON.parse(await readFile(new URL('./index-data.json',import.meta.url),'utf8'));
  const videos=cards.filter(c=>c.media==='video');
- assert.deepEqual(new Set(videos.map(c=>c.src)),new Set(['/images/oakley-inferno.mp4','/images/vertiv.mp4','/images/canary/provoke.mp4','/images/bloop/bloop2.mp4','/images/dusty-times/dt-hella.mp4']));
+ assert.deepEqual(new Set(videos.map(c=>c.src)),new Set(['/images/oakley-inferno.mp4','/images/vertiv.mp4','/images/canary/provoke.mp4','/images/bloop/bloop2.mp4','/images/dusty-times/dt-hella.mp4','/videos/pattern.mp4']));
  assert.equal(cards.filter(c=>c.group==='vertiv').length,1);
  assert.equal(cards.filter(c=>c.title==='Oakley Inferno').length,1);
  assert.equal(cards.filter(c=>c.title==='Stance · Infiknit').length,2);
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- assert.equal((html.match(/data-video-src=/g)||[]).length,5);
+ assert.equal((html.match(/data-video-src=/g)||[]).length,6);
 });
 
 test('index-only hero retains the original static brand artwork',async()=>{
@@ -68,7 +68,7 @@ test('minimal portfolio presents case studies, testimonials, index, and contact;
  assert.doesNotMatch(html,/class="index-home-mark"/);
  assert.match(html,/<a class="about-nav-link" href="\/about\/">About<svg class="nav-ink-ring"/);
  assert.doesNotMatch(html,/class="pdf-button signal-button"/);
- assert.equal((html.match(/class="index-item"/g)||[]).length,98);
+ assert.equal((html.match(/class="index-item"/g)||[]).length,99);
  assert.deepEqual([...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>m[1]),['all','graphic','editorial','interface','logos']);
 });
 

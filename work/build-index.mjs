@@ -10,7 +10,7 @@ const seen=new Set();let scope=false;
 const items=[];
 for(const c of cards){
  if(seen.has(c.src))throw new Error('Duplicate source '+c.src);seen.add(c.src);
- for(const path of [c.src,c.thumb,c.medium,c.light].filter(Boolean)){if(!path.startsWith('/images/'))throw new Error('Expected local image: '+path);await access(new URL(path.slice(1),root));}
+ for(const path of [c.src,c.thumb,c.medium,c.light].filter(Boolean)){if(!(path.startsWith('/images/')||(path===c.src&&c.media==='video'&&path.startsWith('/videos/')&&path.endsWith('.mp4')))||path.split('/').includes('..'))throw new Error('Expected local gallery asset: '+path);await access(new URL(path.slice(1),root));}
  const anchor=c.group==='scope'&&!scope?' id="scope"':'';if(anchor)scope=true;
  const name=escape(c.title),type=escape(c.type);
  const {width,height}=(c.light||c.crop==='square')?{width:1,height:1}:webpDimensions(await readFile(new URL((c.thumb||c.src).slice(1),root)));

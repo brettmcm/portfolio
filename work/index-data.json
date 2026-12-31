@@ -36,6 +36,19 @@
     "light": "/images/logos/dt7.svg"
   },
   {
+    "group": "graphic-exploration",
+    "title": "MCM · Pattern study",
+    "type": "Motion design",
+    "categories": [
+      "graphic",
+      "logos"
+    ],
+    "link": "",
+    "src": "/videos/pattern.mp4",
+    "thumb": "/images/work-index/mcm-pattern-poster.webp",
+    "media": "video"
+  },
+  {
     "group": "dusty-times",
     "title": "Dusty Times",
     "type": "Editorial & brand",
