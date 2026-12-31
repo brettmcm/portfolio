@@ -100,3 +100,22 @@ test('skip arrow glide eases into a gradual stop and scales to travel distance',
  assert.ok(skipScrollDuration(6400)>1500&&skipScrollDuration(6400)<1750);
  assert.ok(skipScrollDuration(100000)<=2800);
 });
+
+test('gallery composition separates logo tiles and early motion studies at common column sizes',async()=>{
+ const cards=JSON.parse(await readFile(new URL('./index-data.json',import.meta.url),'utf8'));
+ const ratios=await Promise.all(cards.map(async c=>{
+   if(c.light||c.crop==='square')return 1;
+   const {width,height}=webpDimensions(await readFile(new URL('../'+(c.thumb||c.src).slice(1),import.meta.url)));
+   return height/width;
+ }));
+ const pattern=cards.findIndex(c=>c.src==='/videos/pattern.mp4'),canary=cards.findIndex(c=>c.title==='Canary · Provoke');
+ assert.ok(pattern>8&&pattern<20);
+ for(const [count,w] of [[2,165],[2,350],[3,270],[3,350],[4,250],[4,350],[4,500],[4,700]]){
+   const gap=count===2?4:6;
+   const {positions}=masonryLayout(ratios.map(r=>Math.round(r*w)),count,w,gap,gap);
+   const columns=Array.from({length:count},()=>[]);
+   positions.forEach((pos,i)=>columns[Math.round(pos.x/(w+gap))].push(cards[i]));
+   for(const col of columns)for(let i=1;i<col.length;i++)assert.ok(!(col[i].light&&col[i-1].light),`${count} columns: ${col[i-1].title} / ${col[i].title}`);
+   assert.ok(Math.abs(positions[pattern].y-positions[canary].y)>w*1.2);
+ }
+});

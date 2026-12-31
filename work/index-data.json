@@ -87,6 +87,19 @@
     "medium": "/images/work-index/7b2253cf7e05-1280.webp"
   },
   {
+    "group": "editorial",
+    "title": "Dusty Times",
+    "type": "Editorial spread",
+    "categories": [
+      "graphic",
+      "editorial"
+    ],
+    "link": "/work/dusty-times/",
+    "src": "/images/responsive/dusty-times/spreads/acetylene-01-6430051f75-2400.webp",
+    "thumb": "/images/responsive/dusty-times/spreads/acetylene-01-6430051f75-640.webp",
+    "medium": "/images/responsive/dusty-times/spreads/acetylene-01-6430051f75-1280.webp"
+  },
+  {
     "group": "logos",
     "title": "Island Dwell Alternate",
     "type": "Logo",
@@ -97,20 +110,6 @@
     "link": "",
     "src": "/images/logos/id-alt-light.svg",
     "light": "/images/logos/id-alt.svg"
-  },
-  {
-    "group": "canary",
-    "title": "Canary",
-    "type": "Welcome packaging",
-    "categories": [
-      "brand",
-      "graphic"
-    ],
-    "link": "/work/canary/",
-    "src": "/images/responsive/canary-boxes-1df11b29aa-1920.webp",
-    "thumb": "/images/responsive/canary-boxes-1df11b29aa-640.webp",
-    "medium": "/images/responsive/canary-boxes-1df11b29aa-1280.webp",
-    "caseSource": "/images/canary-boxes.jpg"
   },
   {
     "group": "bloop",
@@ -139,17 +138,18 @@
     "medium": "/images/work-index/7f4d1ec9b089-1280.webp"
   },
   {
-    "group": "editorial",
-    "title": "Dusty Times",
-    "type": "Editorial spread",
+    "group": "canary",
+    "title": "Canary",
+    "type": "Welcome packaging",
     "categories": [
-      "graphic",
-      "editorial"
+      "brand",
+      "graphic"
     ],
-    "link": "/work/dusty-times/",
-    "src": "/images/responsive/dusty-times/spreads/acetylene-01-6430051f75-2400.webp",
-    "thumb": "/images/responsive/dusty-times/spreads/acetylene-01-6430051f75-640.webp",
-    "medium": "/images/responsive/dusty-times/spreads/acetylene-01-6430051f75-1280.webp"
+    "link": "/work/canary/",
+    "src": "/images/responsive/canary-boxes-1df11b29aa-1920.webp",
+    "thumb": "/images/responsive/canary-boxes-1df11b29aa-640.webp",
+    "medium": "/images/responsive/canary-boxes-1df11b29aa-1280.webp",
+    "caseSource": "/images/canary-boxes.jpg"
   },
   {
     "group": "interface",
@@ -187,6 +187,19 @@
     "src": "/images/work-index/dt-cover-native.webp",
     "thumb": "/images/work-index/dt-cover-native-thumb.webp",
     "caseSource": "/images/dusty-times/deck/print-cover.png"
+  },
+  {
+    "group": "graphic-exploration",
+    "title": "MCM · Pattern study",
+    "type": "Motion design",
+    "categories": [
+      "graphic",
+      "logos"
+    ],
+    "link": "",
+    "src": "/videos/pattern.mp4",
+    "thumb": "/images/work-index/mcm-pattern-poster.webp",
+    "media": "video"
   },
   {
     "group": "graphic-poster",
@@ -252,18 +265,6 @@
     "media": "video"
   },
   {
-    "group": "graphic-album",
-    "title": "Album artwork",
-    "type": "Graphic design",
-    "categories": [
-      "graphic"
-    ],
-    "link": "",
-    "src": "/images/work-index/acacab3837d6.webp",
-    "thumb": "/images/work-index/acacab3837d6-thumb.webp",
-    "medium": "/images/work-index/acacab3837d6-1280.webp"
-  },
-  {
     "group": "editorial",
     "title": "Dusty Times",
     "type": "Editorial spread",
@@ -275,6 +276,18 @@
     "src": "/images/responsive/dusty-times/spreads/finding-lines-02-3b218dbd14-2400.webp",
     "thumb": "/images/responsive/dusty-times/spreads/finding-lines-02-3b218dbd14-640.webp",
     "medium": "/images/responsive/dusty-times/spreads/finding-lines-02-3b218dbd14-1280.webp"
+  },
+  {
+    "group": "graphic-album",
+    "title": "Album artwork",
+    "type": "Graphic design",
+    "categories": [
+      "graphic"
+    ],
+    "link": "",
+    "src": "/images/work-index/acacab3837d6.webp",
+    "thumb": "/images/work-index/acacab3837d6-thumb.webp",
+    "medium": "/images/work-index/acacab3837d6-1280.webp"
   },
   {
     "group": "stir-sessions",
@@ -517,19 +530,6 @@
     "src": "/images/work-index/42a4e8ff5ab5.webp",
     "thumb": "/images/work-index/42a4e8ff5ab5-thumb.webp",
     "medium": "/images/work-index/42a4e8ff5ab5-1280.webp"
-  },
-  {
-    "group": "graphic-exploration",
-    "title": "MCM · Pattern study",
-    "type": "Motion design",
-    "categories": [
-      "graphic",
-      "logos"
-    ],
-    "link": "",
-    "src": "/videos/pattern.mp4",
-    "thumb": "/images/work-index/mcm-pattern-poster.webp",
-    "media": "video"
   },
   {
     "group": "bloop",
