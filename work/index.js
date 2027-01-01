@@ -1,3 +1,4 @@
+import {jumpTo} from '../scripts/smooth-scroll.mjs?v=1';
 import { masonryLayout,columnScrollProgress } from './index-layout.mjs?v=column-scroll-6';
 
 const grid=document.querySelector('.index-grid');
@@ -79,7 +80,7 @@ function layout(before=null,motion=false,deferImageSizes=false,progressOverride=
   visible.forEach(item=>{
     item.hidden=false;item.style.width=width+'px';
     const image=item.querySelector('img[srcset]');
-    if(image&&!deferImageSizes)image.setAttribute('sizes',(singleColumn||activeFilter==='interface')?Math.ceil(width)+'px':imageSizes.get(image));
+    if(image&&!deferImageSizes)image.setAttribute('sizes',(singleColumn||['interface','motion'].includes(activeFilter))?Math.ceil(width)+'px':imageSizes.get(image));
   });
   // Dimensions and aspect ratios are rendered up front, so lazy-loaded images won't shift the layout.
   const {positions,height,columnOffsets}=masonryLayout(visible.map(i=>i.offsetHeight),columns,width,gapX,gapY);
@@ -150,7 +151,7 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>{
   if(pinned){
     // Return to just inside the sticky region, not the fractional pixel
     // where the row could unpin and start its reverse alignment animation.
-    window.scrollTo({top:Math.max(0,Math.ceil(pinStart())+4),behavior:'instant'});
+    jumpTo(Math.max(0,Math.ceil(pinStart())+4));
     controls.classList.add('is-pinned');
     updateColumnScroll();
   }
@@ -222,7 +223,7 @@ function toggleView(item){
   for(let attempt=0;attempt<3;attempt++){
     const target=item.getBoundingClientRect();
     const offset=Math.max(stickyInset()+controls.offsetHeight+8,(window.innerHeight-target.height)/2);
-    window.scrollTo({top:Math.max(0,window.scrollY+target.top-offset),behavior:'instant'});
+    jumpTo(Math.max(0,window.scrollY+target.top-offset));
     updateColumnScroll();
   }
   if(motion)animateViewChange(before,item);

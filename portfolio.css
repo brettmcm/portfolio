@@ -54,7 +54,7 @@
 .index-logo{background:var(--surface)}
 .index-logo img{width:60%;height:60%;object-fit:contain}
 .index-media:focus-visible,.index-filters button:focus-visible,.portfolio-nav a:focus-visible{outline:2px solid var(--interaction);outline-offset:4px}
-@media(min-width:1201px){.index-grid[data-active-filter="interface"]:not(.is-single){--index-columns:3}}
+@media(min-width:1201px){.index-grid:is([data-active-filter="interface"],[data-active-filter="motion"]):not(.is-single){--index-columns:3}}
 @media(max-width:1200px){.index-grid{--index-columns:3}}
 @media(max-width:760px){
  .portfolio-nav,.scroll-hero>.portfolio-nav{grid-template-columns:1fr auto;display:grid;gap:4px 20px;padding:14px 20px}
@@ -92,7 +92,7 @@
 .home-page .hero-journey,.home-page .hero-journey.is-enhanced{height:auto;margin-bottom:0}
 .hero-scroll-track{height:0;pointer-events:none}
 .hero-journey.is-enhanced .hero-scroll-track{height:var(--hero-travel,0px)}
-.case-scenes{--gallery-gutter:clamp(20px,4vw,64px);--gallery-gap:clamp(16px,4vw,60px);width:100%;margin:0;padding:clamp(52px,8vw,120px) var(--gallery-gutter) clamp(88px,12vw,176px);display:flex;flex-direction:column;gap:clamp(90px,15vw,210px)}
+.case-scenes{--gallery-gutter:clamp(20px,4vw,64px);--gallery-gap:clamp(16px,4vw,60px);width:100%;max-width:2160px;margin:0 auto;padding:clamp(52px,8vw,120px) var(--gallery-gutter) clamp(88px,12vw,176px);display:flex;flex-direction:column;gap:clamp(90px,15vw,210px)}
 .case-scene{min-width:0}
 .case-scene-link{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) var(--gallery-gap);align-items:start;text-decoration:none;color:var(--ink)}
 .case-gallery-media{display:block;position:relative;overflow:hidden;border-radius:3px;background:var(--surface);min-width:0}
@@ -152,6 +152,7 @@
 .index-only-page #testimonials{padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(144px,17vw,240px)}
 .portfolio-contact-module{padding-top:clamp(72px,8vw,96px);padding-bottom:clamp(96px,12vw,144px)}
 .portfolio-contact-module .contact-row{display:grid;grid-template-columns:1fr;justify-items:start;align-items:start;gap:24px}
+.portfolio-contact-module .section-heading.case-scene-content{max-width:40ch}
 /* Standalone About page uses the same full-width navigation and narrow copy. */
 .portfolio-about-page .about-page-header{max-width:none;width:100%;padding:0;margin:0}
 .portfolio-about-page #about{padding-top:clamp(56px,8vw,112px)}
@@ -163,10 +164,11 @@
 @media(max-width:760px){.index-contact{display:none!important}.index-controls.is-pinned .index-filters{margin-right:-6px}}
 
 .portfolio-about-page .section:not(.contact) .section-heading{margin-bottom:56px}
+.section:not(.contact) .section-heading.case-scene-content{max-width:none}
 @media(max-width:760px){.portfolio-about-page .section:not(.contact) .section-heading{margin-bottom:44px}}
 
 .portfolio-about-page .experience-heading.case-scene-content{display:flex;align-items:flex-start;justify-content:space-between;max-width:none;gap:24px}
-.portfolio-about-page .experience-heading.case-scene-content>div{max-width:30ch}
+.portfolio-about-page .experience-heading.case-scene-content>div{max-width:none;min-width:0}
 .portfolio-about-page .experience-heading #full-experience{flex-shrink:0}
 @media(max-width:760px){.portfolio-about-page .experience-heading.case-scene-content{gap:12px;flex-wrap:wrap}}
 

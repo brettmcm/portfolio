@@ -148,3 +148,15 @@ test('Motion filter includes only curated motion studies; Logos excludes video c
 test('mobile filters fill the available row while retaining horizontal overflow for narrow screens',async()=>{
  const css=await readFile(new URL('../portfolio.css',import.meta.url),'utf8');assert.match(css,/\.index-filters\{gap:2px\}\.index-filters button\{flex:1 0 auto;padding-inline:5px\}/);assert.match(css,/\.index-filters button\{[^}]*min-width:44px/);
 });
+
+
+test('Motion and Interface share a three-column desktop cap, with mobile and focus layouts unchanged',async()=>{
+ const css=await readFile(new URL('../portfolio.css',import.meta.url),'utf8');
+ assert.ok(css.includes('@media(min-width:1201px){.index-grid:is([data-active-filter="interface"],[data-active-filter="motion"]):not(.is-single){--index-columns:3}}'));
+ assert.ok(css.includes('@media(max-width:1200px){.index-grid{--index-columns:3}}'));
+ assert.ok(css.includes('.index-grid{--index-columns:2;--index-gap-y:4px;--index-gap-x:4px}'));
+ assert.ok(css.includes('.index-grid.is-single{--index-columns:1;'));
+ const js=await readFile(new URL('./index.js',import.meta.url),'utf8');
+ assert.ok(js.includes("(singleColumn||['interface','motion'].includes(activeFilter))?Math.ceil(width)+'px'"));
+ assert.match(css,/\.case-scenes\{[^}]*width:100%;max-width:2160px;margin:0 auto;/);
+});
