@@ -13,6 +13,8 @@
 .local-deck{font-size:17px;line-height:1.55;font-weight:400;max-width:38ch;margin-bottom:26px;letter-spacing:-.012em}
 .local-cta{min-height:46px;gap:12px;font-size:14px;padding-inline:16px}
 .local-note{margin:12px 0 0}
+.local-email-icon{display:block;flex:none;width:16px;height:16px}
+.local-contact .local-cta{gap:8px}
 .local-hero-image{margin:0}
 .local-hero-image img,.local-piece img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--local-radius)}
 .local-hero-image img{aspect-ratio:5/4}
@@ -31,9 +33,9 @@
 .local-service-grid h3{margin-bottom:8px}
 .local-service-grid p,.local-about>div>p{font-size:15px;line-height:1.62;color:var(--muted);max-width:45ch;margin:0}
 .local-testimonial .testimonial{max-width:none;margin:0}
-.local-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:clamp(26px,4vw,44px)}
+.local-about{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:clamp(26px,4vw,44px)}
 .local-about>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--local-radius)}
-.local-about .local-section-heading{margin-bottom:18px}
+.local-about .local-section-heading.section-heading.case-scene-content{margin-bottom:12px}
 .local-about .index-text-link{display:inline-block;margin-top:18px;font-weight:500;text-decoration:none}
 .local-contact{padding-bottom:clamp(90px,10vw,150px)}
 .local-contact .local-section-heading.section-heading.case-scene-content{max-width:40ch;margin-bottom:24px}
