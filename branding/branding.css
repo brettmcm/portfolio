@@ -1,53 +1,54 @@
 /* Local campaign landing page. Shared portfolio fonts, palette, buttons and header. */
-.local-branding-page{--local-gutter:clamp(20px,3vw,44px);--local-radius:6px;--local-max:1440px}
+.local-branding-page{--local-radius:3px}
 .local-branding-page main{background-image:var(--canvas-grain);background-size:160px 160px}
 .local-branding-page .local-header{max-width:none;padding:0 0 0;margin:0}
 .local-branding-page .local-header .site-nav{position:relative;width:100%;margin:0;inset:auto}
-.local-shell{max-width:var(--local-max);width:100%;padding-inline:var(--local-gutter);margin-inline:auto}
-.local-lead{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,96px);align-items:center;padding-block:clamp(56px,9vh,104px) 0}
+/* The shared .section class owns the 900px column and responsive gutters. */
+.local-shell{padding-block:0}
+.local-lead.case-scenes{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:var(--gallery-gap);align-items:center;padding-block:clamp(56px,9vh,104px) 0}
 .local-intro{max-width:560px;padding-block:16px}
 .local-eyebrow,.local-note,.local-hero-image figcaption{font-size:13px;color:var(--muted);font-weight:400;line-height:1.45;letter-spacing:0}
 .local-eyebrow{margin-bottom:24px}
-.local-intro h1{font-size:clamp(38px,4.1vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.045em;max-width:14ch;margin:0 0 24px;color:var(--interaction)}
-.local-deck{font-size:clamp(17px,1.35vw,20px);line-height:1.42;font-weight:400;max-width:38ch;margin-bottom:26px;letter-spacing:-.012em}
+.local-intro h1{font-size:clamp(34px,3.5vw,54px);line-height:1.12;font-weight:500;letter-spacing:-.035em;max-width:14ch;margin:0 0 24px;color:var(--interaction)}
+.local-deck{font-size:17px;line-height:1.55;font-weight:400;max-width:38ch;margin-bottom:26px;letter-spacing:-.012em}
 .local-cta{min-height:46px;gap:12px;font-size:14px;padding-inline:16px}
 .local-note{margin:12px 0 0}
+.local-email-icon{display:block;flex:none;width:16px;height:16px}
+.local-contact .local-cta{gap:8px}
 .local-hero-image{margin:0}
 .local-hero-image img,.local-piece img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--local-radius)}
 .local-hero-image img{aspect-ratio:5/4}
 .local-hero-image figcaption{margin-top:8px}
-.local-work,.local-services,.local-testimonial,.local-about,.local-contact{padding-top:clamp(84px,9vw,144px)}
-.local-section-heading.section-heading.case-scene-content{display:block;max-width:680px;margin:0 0 32px;font-size:clamp(22px,2.15vw,30px);line-height:1.24;letter-spacing:-.025em}
-.local-section-heading.section-heading.case-scene-content>p{font-weight:400}
-.local-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.local-work.case-scenes,.local-services,.local-testimonial,.local-about,.local-contact{padding-top:clamp(84px,9vw,144px)}
+.local-section-heading.section-heading.case-scene-content{max-width:none;margin:0 0 40px}
+.local-work.case-scenes{display:block;padding-bottom:0}
+.local-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gallery-gap)}
 .local-piece a{text-decoration:none;display:block}
 .local-piece img{aspect-ratio:5/4}
-.local-piece p{font-size:16px;line-height:1.32;letter-spacing:-.015em;margin:12px 16px 0 0;max-width:33ch}
+.local-piece p{font-size:15px;line-height:1.55;margin:12px 12px 0 0;max-width:33ch}
 .local-piece strong{font-weight:600}
-.local-piece p span{font-size:.82em;color:var(--muted);white-space:nowrap}
 .local-services .local-section-heading{margin-bottom:44px}
-.local-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,7vw,104px);row-gap:0;max-width:960px}
+.local-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,7vw,104px);row-gap:0;max-width:none}
 .local-service-grid article{border-top:1px solid var(--line);padding:22px 0 28px}
-.local-service-grid h3{font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
-.local-service-grid p,.local-about>div>p{font-size:16px;line-height:1.48;max-width:45ch;margin:0}
-.local-testimonial .testimonial{max-width:690px;margin:0 auto}
-.local-testimonial .testimonial blockquote p{font-size:clamp(18px,2.2vw,28px);line-height:1.32;letter-spacing:-.024em}
-.local-about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,620px);align-items:center;gap:clamp(26px,5vw,80px)}
+.local-service-grid h3{margin-bottom:8px}
+.local-service-grid p,.local-about>div>p{font-size:15px;line-height:1.62;color:var(--muted);max-width:45ch;margin:0}
+.local-testimonial .testimonial{max-width:none;margin:0}
+.local-about{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:clamp(26px,4vw,44px)}
 .local-about>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--local-radius)}
-.local-about .local-section-heading{margin-bottom:18px}
+.local-about .local-section-heading.section-heading.case-scene-content{margin-bottom:12px}
 .local-about .index-text-link{display:inline-block;margin-top:18px;font-weight:500;text-decoration:none}
 .local-contact{padding-bottom:clamp(90px,10vw,150px)}
-.local-contact .local-section-heading{max-width:650px;margin-bottom:24px}
+.local-contact .local-section-heading.section-heading.case-scene-content{max-width:40ch;margin-bottom:24px}
 .local-branding-page a:focus-visible{outline:2px solid var(--interaction);outline-offset:4px}
 @media(max-width:760px){
-.local-lead{grid-template-columns:1fr;gap:30px;padding-top:38px}
+.local-lead.case-scenes{grid-template-columns:1fr;gap:30px;padding-top:38px}
 .local-intro{padding:0;max-width:none}
-.local-intro h1{font-size:clamp(37px,10.2vw,52px);margin-bottom:18px;max-width:15ch}
+.local-intro h1{font-size:clamp(32px,8.5vw,43px);margin-bottom:18px;max-width:15ch}
 .local-eyebrow{margin-bottom:18px}
 .local-deck{font-size:17px;margin-bottom:22px}
 .local-work-grid{grid-template-columns:1fr;gap:28px}
 .local-hero-image img,.local-piece img{aspect-ratio:5/4}
-.local-section-heading.section-heading.case-scene-content{margin-bottom:24px;font-size:24px}
+.local-section-heading.section-heading.case-scene-content{margin-bottom:24px}
 .local-service-grid{grid-template-columns:1fr}
 .local-service-grid article{padding:20px 0 24px}
 .local-about{grid-template-columns:1fr;gap:24px}
