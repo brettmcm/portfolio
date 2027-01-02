@@ -17,9 +17,10 @@
 .local-hero-image img,.local-piece img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--local-radius)}
 .local-hero-image img{aspect-ratio:5/4}
 .local-hero-image figcaption{margin-top:8px}
-.local-work,.local-services,.local-testimonial,.local-about,.local-contact{padding-top:clamp(84px,9vw,144px)}
+.local-work.case-scenes,.local-services,.local-testimonial,.local-about,.local-contact{padding-top:clamp(84px,9vw,144px)}
 .local-section-heading.section-heading.case-scene-content{max-width:none;margin:0 0 40px}
-.local-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.local-work.case-scenes{display:block;padding-bottom:0}
+.local-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gallery-gap)}
 .local-piece a{text-decoration:none;display:block}
 .local-piece img{aspect-ratio:5/4}
 .local-piece p{font-size:15px;line-height:1.55;margin:12px 12px 0 0;max-width:33ch}
